@@ -514,8 +514,8 @@
 .interior-portfolio .interior-card-link{display:block;color:inherit;text-decoration:none}
 .interior-portfolio .interior-mask{aspect-ratio:1.65}
 .interior-portfolio .interior-mask img{display:block;width:100%;height:100%;object-fit:cover}
-.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask{aspect-ratio:auto}
-.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask>img{height:auto}
+.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask{background:var(--navy-deep)}
+.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask>img{object-fit:contain}
 .interior-portfolio .interior-card:hover .interior-mask>img{filter:brightness(.94)}
 .interior-portfolio .interior-card-copy{position:relative;padding:19px 36px 0 0}
 .interior-card-meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:10px;letter-spacing:.11em;text-transform:uppercase}
@@ -545,8 +545,6 @@
 .spa-project .spa-realisation-cover figcaption{padding-inline:var(--gutter)}
 @media(max-width:650px){
   .interior-portfolio .interior-grid,.stillness-intro,.stillness-gallery,.spa-realisation-gallery{grid-template-columns:1fr}
-  .interior-portfolio .interior-mask{aspect-ratio:auto}
-  .interior-portfolio .interior-mask img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){.interior-card-arrow,.interior-portfolio .interior-mask>img{transition:none}}
 
