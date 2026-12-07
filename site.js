@@ -286,6 +286,7 @@
     const filters=[['selected',t('Wybrane','Selected')],['all',t('Wszystkie','All')],...Object.entries(interiorCategories).map(([key,label])=>[key,text(label)])];
     return `<section class="wrap interiors-opening"><h1>${esc(text(['Wnętrza, którym sztuka nadaje znaczenie.','Interiors shaped by art.','Interiores que cobran sentido a través del arte.']))}</h1><p>${esc(text(['Projektuję wnętrza prywatne i przestrzenie hospitality, łącząc architekturę wnętrz z autorskim kierunkiem artystycznym.','I design private interiors and hospitality spaces, combining interior architecture with original art direction.','Diseño viviendas y espacios de hostelería que combinan la arquitectura de interiores con una dirección artística de autor.']))}</p></section>
       <section class="wrap interior-portfolio" id="portfolio" aria-label="Portfolio"><div class="filters editorial-filters" role="group" aria-label="${t('Filtruj wnętrza','Filter interiors')}">${filters.map(([filter,label]) => `<button type="button" class="filter" data-interior-filter="${filter}" aria-pressed="${filter === initialInteriorFilter}" aria-controls="interior-projects">${esc(label)}</button>`).join('')}</div><div class="interior-grid" id="interior-projects" data-filter="${initialInteriorFilter}">${interiorCollection(filteredInteriors(initialInteriorFilter))}</div><div class="portfolio-more"><button type="button" class="arrow-link" id="interior-all" ${initialInteriorFilter==='selected'?'':'hidden'}>${esc(text(['Zobacz wszystkie projekty','View all projects','Ver todos los proyectos']))} <span aria-hidden="true">→</span></button></div></section>
+      <div id="selected-comparison" ${initialInteriorFilter==='selected'?'':'hidden'}>${designComparison()}</div>
       <section class="light"><div class="wrap interior-cta"><div><h2>${esc(text(['Stwórzmy przestrzeń, która ma znaczenie.','Let’s create a space with meaning.','Creemos un espacio con significado.']))}</h2><p>${esc(text(['Wnętrza prywatne, hospitality i autorski kierunek artystyczny dopasowany do charakteru miejsca.','Private interiors, hospitality and original art direction tailored to the character of each place.','Viviendas, hostelería y dirección artística de autor adaptada al carácter de cada lugar.']))}</p></div>${link('kontakt.html?project=interior',esc(text(['Porozmawiajmy o projekcie','Let’s discuss your project','Hablemos de tu proyecto'])),'outline')}</div></section>`;
   }
   function field(name,label,type='text',required=false,full=false) {
@@ -355,11 +356,13 @@
   let interiorFilter=initialInteriorFilter;
   function renderInteriors(){const grid=document.querySelector('.interior-grid');if(!grid)return;grid.dataset.filter=interiorFilter;grid.innerHTML=interiorCollection(filteredInteriors(interiorFilter));}
   const allProjects=document.getElementById('interior-all');
+  const selectedComparison=document.getElementById('selected-comparison');
   const interiorFilterButtons=[...document.querySelectorAll('[data-interior-filter]')];
   function selectInteriorFilter(button) {
     interiorFilter=button.dataset.interiorFilter;
     interiorFilterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     allProjects.hidden=interiorFilter!=='selected';
+    selectedComparison.hidden=allProjects.hidden;
     const url=new URL(location.href);url.searchParams.set('filter',interiorFilter);history.replaceState(null,'',url);
     document.querySelectorAll('.languages a[lang]').forEach(anchor=>{const languageURL=new URL(url);languageURL.searchParams.set('lang',anchor.lang);anchor.href=languageURL.href;});
     renderInteriors();

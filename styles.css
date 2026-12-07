@@ -549,7 +549,6 @@
 .interior-card-link:hover .interior-card-arrow,.interior-card-link:focus-visible .interior-card-arrow{transform:translateX(4px)}
 .interior-grid[data-filter="selected"] [data-interior-id="the-space-between"],
 .interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{grid-column:1/-1}
-.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{width:88%;justify-self:center}
 .interior-grid[data-filter="selected"] :is([data-interior-id="the-space-between"],[data-interior-id="the-art-of-stillness"]) .interior-mask{aspect-ratio:auto}
 .interior-grid[data-filter="selected"] :is([data-interior-id="the-space-between"],[data-interior-id="the-art-of-stillness"]) .interior-mask img{height:auto}
 .interior-grid[data-filter="selected"] [data-interior-id="the-space-between"] h3{font-size:clamp(28px,4vw,59px)}
@@ -569,7 +568,6 @@
 .spa-project .spa-realisation-cover figcaption{padding-inline:var(--gutter)}
 @media(max-width:650px){
   .interior-portfolio .interior-grid,.stillness-intro,.stillness-gallery,.spa-realisation-gallery{grid-template-columns:1fr}
-  .interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{width:100%}
   .interior-portfolio .interior-mask{aspect-ratio:auto}
   .interior-portfolio .interior-mask img{height:auto}
 }
