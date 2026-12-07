@@ -2,14 +2,23 @@
 
 Statyczna witryna z pięcioma głównymi stronami i zachowanymi ścieżkami istniejących prac. HTML, CSS i Vanilla JavaScript; bez procesu budowania i bez zależności produkcyjnych.
 
-## Uruchomienie
+## Uruchomienie lokalne
 
 ```sh
-cd /workspace/PORTFOLIO_INTERIORS
-python3 -m http.server 4173 --bind 0.0.0.0
+git clone https://github.com/magdababicka02-ship-it/PORTFOLIO_INTERIORS.git
+cd PORTFOLIO_INTERIORS
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Otwórz plik index.html przez serwer HTTP. Na własnym komputerze użyj adresu lokalnego serwera. Podglądy dla tego zadania są zapisane w folderze `previews`.
+Otwórz [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Przełącznik języka korzysta z parametrów `?lang=pl`, `?lang=en` i `?lang=es`.
+
+## Wdrożenie na hosting
+
+1. Pobierz aktualną wersję z gałęzi `main`. Witryna statyczna jest gotowa do wgrania i nie wymaga instalacji zależności ani budowania.
+2. Prześlij główne pliki HTML, `styles.css`, `site.js`, `catalog.js`, `i18n-es.js` oraz całe katalogi `assets/` i `obrazy-na-zamowienie/` do katalogu publicznego. Zachowaj strukturę, wielkość liter i znaki w nazwach plików. `index.html` to strona startowa. Katalogi `archive/`, `previews/` i `scripts/` służą wyłącznie do pracy z repozytorium.
+3. Na GitHub Pages wybierz **Settings → Pages → Deploy from a branch → main → / (root)**. `_config.yml` zawiera wykluczenia dla plików roboczych. Na innym hostingu użyj standardowej obsługi plików statycznych z HTTPS i poprawnymi typami MIME dla fontów, obrazów i filmów. Obsługa żądań `Range` umożliwia przewijanie MP4.
+4. Po wdrożeniu sprawdź z publicznego adresu nawigację, przełączanie języka, zdjęcia oraz odtwarzanie filmów. Formularz kontaktowy korzysta z FormSubmit. Przed przekazaniem strony potwierdź dostęp do skrzynki odbiorczej i wykonaj uzgodnioną próbę wysyłki.
+5. Przy następnej zmianie wspólnych plików CSS lub JS uruchom `node scripts/version-assets.cjs` i zapisz wynik w repozytorium, aby przeglądarki pobrały aktualne pliki.
 
 ## Edycja
 
