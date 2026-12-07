@@ -95,9 +95,9 @@ window.AOM = {
         "El bosque mágico de los animales es una historia pensada para inspirar, enseñar y permanecer en la memoria. El mural se realizó para la Escuela Primaria n.º 14 Stefan Żeromski de Gliwice-Sośnica. En las conversaciones con la dirección surgieron tres ideas: un portal que abriera la imaginación, la atmósfera natural de un bosque y los animales como recurso educativo.\n\nEn el muro de la escuela se encuentran cumbres de montaña, vegetación exuberante y animales cercanos: osos, ciervos, pájaros y alces. Los niños pueden reconocerlos, nombrarlos y descubrirlos en el contacto diario. De este modo, la pintura se convierte en un recurso didáctico vivo y, junto con el parque infantil contiguo, crea un espacio coherente para ellos.\n\nUtilicé pinturas seguras para los niños y resistentes a la intemperie. El mural ocupa 65 m² y combina una preparación duradera del soporte con una amplia riqueza cromática. Es un maestro silencioso que recibe a nuevas generaciones y muestra que el arte puede hacer algo más que decorar: despertar la curiosidad, conectar y emocionar."
       ],
       "gallery": [
-        "piekno_1.avif",
-        "radosc_1.avif",
-        "portal_1.avif"
+        "magiczny-las-zwierzat/sarna-i-gory.webp",
+        "magiczny-las-zwierzat/detal-sarny.webp",
+        "magiczny-las-zwierzat/praca-przy-muralu.webp"
       ],
       "testimonial": {
         "quote": [
