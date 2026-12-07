@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Światło i materia — salon i garderoba w jednej opowieści o kamieniu, drewnie i miękkim świetle. Autorska koncepcja Art of Meaning.">
-<meta name="theme-color" content="#07172c">
-<title>Światło i materia — Art of Meaning</title>
-<link rel="icon" href="assets/brand/brand-blue-original.png">
-<link rel="stylesheet" href="styles.css?v=d9c763d9a75a">
-<script src="catalog.js?v=ba0a8cd3c024" defer></script>
-<script src="i18n-es.js?v=1f30b464d39c" defer></script>
-<script src="site.js?v=0f4b7d772af9" defer></script>
+<meta name="robots" content="noindex">
+<title>Portfolio — Art of Meaning</title>
+<script>
+  const portfolio = new URL('wnetrza.html#portfolio', location.href);
+  const language = new URL(location.href).searchParams.get('lang');
+  if (['pl', 'en', 'es'].includes(language)) portfolio.searchParams.set('lang', language);
+  location.replace(portfolio.href);
+</script>
 </head>
-<body data-page="project:light-and-matter"><div id="app"></div>
-<noscript><p>Ta strona wymaga JavaScript. This website requires JavaScript. Esta página requiere JavaScript.</p><a href="mailto:contact@artofmeaning.art">contact@artofmeaning.art</a></noscript>
-</body></html>
+<body><a href="wnetrza.html#portfolio">Portfolio — Art of Meaning</a></body>
+</html>

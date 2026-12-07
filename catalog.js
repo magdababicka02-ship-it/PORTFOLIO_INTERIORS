@@ -431,14 +431,14 @@ window.AOM = {
         "slug": "the-art-of-stillness",
         "kind": "stillness-editorial",
         "status": [
-          "Autorska koncepcja wnętrza mieszkalnego",
-          "Original residential interior concept",
-          "Concepto de autor para una vivienda"
+          "Wnętrza prywatne · Studium koncepcyjne",
+          "Residential · Concept study",
+          "Interiores residenciales · Estudio conceptual"
         ],
         "shortStatus": [
-          "Autorska koncepcja · Artistic Quiet Luxury",
-          "Original concept · Artistic Quiet Luxury",
-          "Concepto de autor · Artistic Quiet Luxury"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "subtitle": [
           "Koncepcja wnętrza mieszkalnego — Artistic Quiet Luxury",
@@ -563,14 +563,14 @@ window.AOM = {
           "Donde el arte se convierte en arquitectura."
         ],
         "status": [
-          "Projekt koncepcyjny · Wizualizacje wspomagane AI",
-          "Concept project · AI-assisted visualisations",
-          "Proyecto conceptual · Visualizaciones asistidas por IA"
+          "Hospitality · Studium koncepcyjne",
+          "Hospitality · Concept study",
+          "Hospitality · Estudio conceptual"
         ],
         "shortStatus": [
-          "Koncepcja / wizualizacje AI",
-          "Concept / AI-assisted visualisations",
-          "Propuesta / visualizaciones asistidas por IA"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "seoTitle": [
           "Midnight Garden | Wnętrze inspirowane sztuką",
@@ -801,14 +801,14 @@ window.AOM = {
           "Elegancia contemporánea junto al Mediterráneo."
         ],
         "status": [
-          "Realizacja · współpraca z zespołem NOVA KASYANOV",
-          "Completed project · collaboration with the NOVA KASYANOV team",
-          "Proyecto realizado · colaboración con el equipo NOVA KASYANOV"
+          "Realizacja · współpraca z NOVA KASYANOV",
+          "Completed project · collaboration with NOVA KASYANOV",
+          "Proyecto realizado · colaboración con NOVA KASYANOV"
         ],
         "shortStatus": [
-          "Realizacja / współpraca projektowa",
-          "Completed project / design collaboration",
-          "Proyecto realizado / colaboración de diseño"
+          "Realizacja · współpraca",
+          "Completed project · collaboration",
+          "Proyecto realizado · colaboración"
         ],
         "seoTitle": [
           "Puerto Banús Residence, Marbella | Projekt wnętrza",
@@ -1164,9 +1164,9 @@ window.AOM = {
         "slug": "private-spa-bathroom",
         "kind": "study",
         "subtitle": [
-          "Gliwice, Polska",
-          "Gliwice, Poland",
-          "Gliwice, Polonia"
+          "Gliwice",
+          "Gliwice",
+          "Gliwice"
         ],
         "tagline": [
           "Studium przemiany przestrzeni.",
@@ -1174,14 +1174,14 @@ window.AOM = {
           "Un estudio de transformación espacial."
         ],
         "status": [
-          "Zrealizowany projekt klienta",
-          "Completed client project",
-          "Proyecto realizado para un cliente"
+          "Realizacja",
+          "Completed project",
+          "Proyecto realizado"
         ],
         "shortStatus": [
-          "Projekt klienta · realizacja w Gliwicach",
-          "Client project · completed in Gliwice",
-          "Proyecto de cliente · realizado en Gliwice"
+          "Realizacja",
+          "Completed project",
+          "Proyecto realizado"
         ],
         "seoTitle": [
           "Private Spa Bathroom, Gliwice | Projekt wnętrza",
@@ -1189,9 +1189,9 @@ window.AOM = {
           "Private Spa Bathroom, Gliwice | Diseño de interiores"
         ],
         "seoDescription": [
-          "Zrealizowana prywatna łazienka w Gliwicach. Projekt Magdaleny Babickiej, zabudowa na wymiar i zdjęcia gotowego wnętrza.",
-          "A completed private bathroom in Gliwice by Magdalena Babicka, with bespoke joinery and photographs of the finished interior.",
-          "Baño privado realizado en Gliwice por Magdalena Babicka, con mobiliario a medida y fotografías de la obra terminada."
+          "Prywatna łazienka w Gliwicach inspirowana spa. Nastrojowe światło, ciepłe materiały i zabudowa na wymiar.",
+          "A spa-inspired private bathroom in Gliwice with atmospheric lighting, warm materials and bespoke cabinetry.",
+          "Baño privado en Gliwice inspirado en un spa, con luz ambiental, materiales cálidos y mobiliario a medida."
         ],
         "hero": {
           "image": "private-spa-bathroom/design-visualisation.png",
@@ -1233,18 +1233,6 @@ window.AOM = {
               "Private bathroom",
               "Baño privado"
             ]
-          },
-          {
-            "label": [
-              "Rola",
-              "Role",
-              "Función"
-            ],
-            "value": [
-              "Magdalena Babicka · główna projektantka wnętrza",
-              "Magdalena Babicka · Lead Interior Designer",
-              "Magdalena Babicka · diseñadora de interiores principal"
-            ]
           }
         ],
         "introduction": {
@@ -1260,9 +1248,9 @@ window.AOM = {
           ]
         },
         "credit": [
-          "Projekt jest w trakcie realizacji. Wizualizacja przedstawia zamierzony kierunek; fotografie dokumentują stan przed remontem.",
-          "Implementation is in progress. The visualisation presents the design intent; photographs document the existing conditions.",
-          "El proyecto está en fase de ejecución. La visualización presenta la propuesta de diseño; las fotografías documentan el estado previo a la reforma."
+          "Realizacja w Gliwicach.",
+          "Completed in Gliwice.",
+          "Realizado en Gliwice."
         ],
         "sections": [
           {
@@ -1508,9 +1496,9 @@ window.AOM = {
               "Coherencia en cada fase."
             ],
             "body": [
-              "Jako główna projektantka łączę kierunek estetyczny z planowaniem funkcjonalnym, dokumentacją i współpracą z wykonawcami. Zakres projektu obejmuje:",
-              "As lead interior designer, I bring together the aesthetic direction, spatial planning, documentation and collaboration with contractors. The project scope includes:",
-              "Como diseñadora de interiores principal, conecto la dirección estética con la distribución, la documentación y la colaboración con los contratistas. El alcance del proyecto incluye:"
+              "Zakres projektu obejmował koncepcję wnętrza, układ funkcjonalny i zabudowę na wymiar.",
+              "The scope covered the interior concept, spatial layout and bespoke cabinetry.",
+              "El alcance incluyó el concepto de interiorismo, la distribución y el mobiliario a medida."
             ],
             "visuals": [],
             "items": [
@@ -1629,9 +1617,9 @@ window.AOM = {
               "Una nueva mirada al ritual cotidiano."
             ],
             "body": [
-              "Założeniem było stworzenie kameralnej łazienki na wzór prywatnego spa. To miejsce wyciszenia i regeneracji, w którym codzienne rytuały mają swój spokojny rytm.\n\nNaturalne materiały i faktury, ciepła paleta oraz nastrojowe światło nadają wnętrzu miękkość. Funkcjonalny układ i zabudowa na wymiar porządkują niewielką przestrzeń, zapewniając miejsce na przechowywanie i codzienne czynności.",
-              "The brief was to create an intimate bathroom inspired by a private spa. It gives daily rituals a quieter rhythm and makes room for rest and restoration.\n\nNatural materials and textures, a warm palette and ambient lighting soften the space. A functional layout and bespoke cabinetry make the most of the compact room, with space for storage and everyday use.",
-              "El punto de partida fue crear un baño íntimo inspirado en un spa privado. Un lugar para el descanso y la recuperación, donde los rituales diarios encuentran un ritmo más sereno.\n\nLos materiales y las texturas naturales, la paleta cálida y la iluminación ambiental suavizan el espacio. Una distribución funcional y el mobiliario a medida aprovechan el tamaño reducido del baño y dan cabida al almacenaje y a las tareas cotidianas."
+              "Kameralna łazienka inspirowana prywatnym spa. Ciepła paleta i naturalne faktury sprzyjają wyciszeniu i codziennym rytuałom.",
+              "An intimate bathroom inspired by a private spa. A warm palette and natural textures create a calm setting for everyday rituals.",
+              "Un baño íntimo inspirado en un spa privado. Una paleta cálida y texturas naturales crean un ambiente sereno para los rituales cotidianos."
             ]
           },
           "materiality": {
@@ -1641,9 +1629,9 @@ window.AOM = {
               "La calma a través de la luz."
             ],
             "body": [
-              "Kamienne beże, odcienie drewna i szczotkowane złoto budują ciepłą paletę. Ukryte światło podkreśla płaszczyzny, a łagodne przejścia między materiałami nadają wnętrzu lekkość.",
-              "Stone-inspired beiges, wood tones and brushed gold form a warm palette. Concealed lighting defines the planes, while gentle transitions between materials give the interior a sense of ease.",
-              "Los beiges de carácter pétreo, los tonos de madera y el oro cepillado forman una paleta cálida. La luz oculta define los planos y las transiciones suaves entre materiales aportan ligereza."
+              "Pośrednie światło pozwala budować nastrój, a lekko podwieszony sufit wyrównuje nierówności. Na życzenie inwestora zabudowa na wymiar zapewnia dodatkowe miejsce do przechowywania.",
+              "Indirect lighting sets the mood, while a slightly lowered ceiling evens out the existing surface. Bespoke cabinetry adds storage at the client’s request.",
+              "La luz indirecta permite crear ambiente y un falso techo ligeramente rebajado corrige las irregularidades. El mobiliario a medida añade espacio de almacenaje a petición del cliente."
             ],
             "caption": [
               "Materiały i światło",
@@ -1758,9 +1746,9 @@ window.AOM = {
           "Gliwice · Polonia · aproximadamente 60 m²"
         ],
         "status": [
-          "Realizacja w toku",
-          "Implementation in progress",
-          "Obra en curso"
+          "Wnętrza prywatne · Realizacja w toku",
+          "Residential · Implementation in progress",
+          "Interiores residenciales · Obra en curso"
         ],
         "shortStatus": [
           "Realizacja w toku",
@@ -1828,18 +1816,6 @@ window.AOM = {
               "Prywatne wnętrze mieszkalne",
               "Private residential interior",
               "Interior residencial privado"
-            ]
-          },
-          {
-            "label": [
-              "Rola",
-              "Role",
-              "Función"
-            ],
-            "value": [
-              "Magdalena Babicka · główna projektantka / kierunek artystyczny",
-              "Magdalena Babicka · Lead Interior Designer / Art Direction",
-              "Magdalena Babicka · diseñadora de interiores principal / dirección artística"
             ]
           }
         ],
@@ -2174,9 +2150,9 @@ window.AOM = {
           "Estudio fotográfico / concepto de interiorismo y dirección creativa"
         ],
         "shortStatus": [
-          "Przestrzeń kreatywna / autorska aranżacja",
-          "Creative space / interior styling concept",
-          "Espacio creativo / concepto de interiorismo"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "seoTitle": [
           "Spisak Studio Katowice | Projekt aranżacji studia fotograficznego",
@@ -2206,9 +2182,9 @@ window.AOM = {
         },
         "opening": {
           "label": [
-            "Art of Meaning / Przestrzenie kreatywne",
-            "Art of Meaning / Creative spaces",
-            "Art of Meaning / Espacios creativos"
+            "Przestrzeń kreatywna · Studium koncepcyjne",
+            "Creative space · Concept study",
+            "Espacio creativo · Estudio conceptual"
           ],
           "body": [
             "Spisak Studio to przestrzeń fotograficzna, której charakter zmienia się wraz ze światłem, aranżacją i rytmem sesji. W jednym wnętrzu powstały trzy odmienne nastroje: jasny, naturalny set, kameralna scena wieczorna oraz kontrastowa strefa editorialowa.",
@@ -2496,14 +2472,14 @@ window.AOM = {
           "Tres visiones para un vestíbulo en Marbella."
         ],
         "status": [
-          "Wnętrze prywatne / Studium koncepcyjne",
-          "Residential / Concept development",
-          "Residencial / Desarrollo conceptual"
+          "Wnętrza prywatne · Studium koncepcyjne",
+          "Residential · Concept study",
+          "Interiores residenciales · Estudio conceptual"
         ],
         "shortStatus": [
-          "Studium koncepcyjne / trzy warianty",
-          "Concept study / three proposals",
-          "Estudio conceptual / tres propuestas"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "location": [
           "Marbella, Hiszpania",
@@ -2819,104 +2795,6 @@ window.AOM = {
       "published": false
     },
     {
-      "id": "living",
-      "image": "interior-living.png",
-      "title": [
-        "Światło i materia",
-        "Light & Matter",
-        "Luz y materia"
-      ],
-      "type": "residential",
-      "category": "residential",
-      "featured": false,
-      "curatedRank": 7,
-      "projectPage": "light-and-matter.html",
-      "project": {
-        "slug": "light-and-matter",
-        "kind": "light-matter",
-        "status": [
-          "Studium wnętrza",
-          "Interior concept study",
-          "Estudio conceptual de interior"
-        ],
-        "shortStatus": [
-          "Salon i garderoba",
-          "Living room & dressing room",
-          "Salón y vestidor"
-        ],
-        "seoTitle": [
-          "Światło i materia",
-          "Light & Matter",
-          "Luz y materia"
-        ],
-        "seoDescription": [
-          "Światło i materia — salon i garderoba w jednej opowieści o kamieniu, drewnie i miękkim świetle. Autorska koncepcja Art of Meaning.",
-          "Light & Matter — a living room and dressing room united by stone, wood and soft light. An Art of Meaning interior concept.",
-          "Luz y materia — salón y vestidor unidos por la piedra, la madera y una luz suave. Un concepto de interior de Art of Meaning."
-        ],
-        "hero": {
-          "image": "interior-living.png",
-          "width": 1424,
-          "height": 752,
-          "kind": "visualisation",
-          "caption": [
-            "Światło i materia",
-            "Light & Matter",
-            "Luz y materia"
-          ],
-          "alt": [
-            "Salon z ciemnym kamieniem, jasnymi sofami i ciepłym światłem",
-            "Living room with dark stone, pale sofas and warm light",
-            "Salón con piedra oscura, sofás claros y luz cálida"
-          ]
-        },
-        "introduction": {
-          "heading": [
-            "Jedna paleta. Dwa nastroje.",
-            "One palette. Two moods.",
-            "Una paleta. Dos ambientes."
-          ],
-          "body": [
-            "Kamień o wyrazistym rysunku, ciepłe drewno i miękkie tkaniny tworzą wspólny język salonu i garderoby. Światło wydobywa głębię materiałów, nadając każdej ze stref odmienny, kameralny rytm.",
-            "Expressively veined stone, warm wood and soft textiles create a shared language for the living room and dressing room. Light reveals the depth of the materials, giving each space its own intimate rhythm.",
-            "La piedra de vetas expresivas, la madera cálida y los tejidos suaves crean un lenguaje común para el salón y el vestidor. La luz revela la profundidad de los materiales y aporta a cada espacio su propio ritmo íntimo."
-          ]
-        },
-        "sections": [
-          {
-            "heading": [
-              "Garderoba. Spokojny rytm detalu.",
-              "The dressing room. A quiet rhythm of detail.",
-              "El vestidor. Un ritmo sereno de detalles."
-            ],
-            "body": [
-              "Przeszklone fronty, ciemne drewno i subtelne światło porządkują kompozycję. Garderoba rozwija materiałowy charakter salonu w bardziej osobistej skali.",
-              "Glazed fronts, dark wood and subtle lighting bring order to the composition. The dressing room develops the material character of the living room on a more personal scale.",
-              "Los frentes acristalados, la madera oscura y la luz sutil ordenan la composición. El vestidor prolonga el carácter material del salón a una escala más personal."
-            ],
-            "visuals": [
-              {
-                "image": "interior-dressing.png",
-                "width": 1408,
-                "height": 752,
-                "kind": "visualisation",
-                "caption": [
-                  "Garderoba",
-                  "Dressing room",
-                  "Vestidor"
-                ],
-                "alt": [
-                  "Garderoba z przeszklonymi frontami, ciemnym drewnem i fotelem",
-                  "Dressing room with glazed fronts, dark wood and an armchair",
-                  "Vestidor con frentes acristalados, madera oscura y una butaca"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "fresco",
       "image": "interior-fresco.png",
       "title": [
@@ -2946,14 +2824,14 @@ window.AOM = {
         "slug": "the-space-between",
         "kind": "fresco-editorial",
         "status": [
-          "Koncepcja autorska / wizualizacje koncepcyjne",
-          "Original concept / conceptual visualisations",
-          "Concepto de autor / visualizaciones conceptuales"
-        ],
-        "shortStatus": [
           "Wnętrza prywatne · Studium koncepcyjne",
           "Residential · Concept study",
-          "Residencial · Estudio conceptual"
+          "Interiores residenciales · Estudio conceptual"
+        ],
+        "shortStatus": [
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "credit": "Art of Meaning · Magdalena Babicka",
         "seoTitle": [
@@ -3287,14 +3165,14 @@ window.AOM = {
         ],
         "subtitle": "Art of Meaning × ArtisHeat®",
         "status": [
-          "Współpraca — koncepcje / wizualizacje",
-          "Collaboration — concepts / visualisations",
-          "Colaboración · conceptos y visualizaciones"
+          "Współpraca · studium koncepcyjne",
+          "Collaboration · concept study",
+          "Colaboración · estudio conceptual"
         ],
         "shortStatus": [
-          "Art of Meaning × ArtisHeat® · Koncepcje",
-          "Art of Meaning × ArtisHeat® · Concepts",
-          "Art of Meaning × ArtisHeat® · Conceptos"
+          "Współpraca · studium koncepcyjne",
+          "Collaboration · concept study",
+          "Colaboración · estudio conceptual"
         ],
         "seoTitle": [
           "Kiedy ciepło staje się sztuką",
@@ -3596,9 +3474,9 @@ window.AOM = {
         "slug": "natura-w-reliefie",
         "kind": "nature-relief",
         "status": [
-          "Koncepcje / wizualizacje",
-          "Concepts / visualisations",
-          "Conceptos y visualizaciones"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "subtitle": [
           "Drewno, mech i malarstwo",
@@ -3606,9 +3484,9 @@ window.AOM = {
           "Madera, musgo y pintura"
         ],
         "shortStatus": [
-          "Drewno, mech i malarstwo · Koncepcje",
-          "Wood, moss and painting · Concepts",
-          "Madera, musgo y pintura · Conceptos"
+          "Studium koncepcyjne",
+          "Concept study",
+          "Estudio conceptual"
         ],
         "credit": [
           "Projekty opracowane w ramach współpracy koncepcyjnej.",
