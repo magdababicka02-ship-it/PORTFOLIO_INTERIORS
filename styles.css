@@ -547,13 +547,12 @@
 .interior-portfolio .interior-card-copy p{padding:0;margin-top:8px;font-size:12px;color:var(--muted)}
 .interior-card-arrow{position:absolute;right:4px;top:50%;font-size:21px;transition:transform .2s}
 .interior-card-link:hover .interior-card-arrow,.interior-card-link:focus-visible .interior-card-arrow{transform:translateX(4px)}
-.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"],
-.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"]{grid-column:1/-1}
-.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] .interior-mask{aspect-ratio:auto}
-.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] .interior-mask img{height:auto}
-.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] h3{font-size:clamp(28px,4vw,59px)}
-.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,85px)}
-.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-mask img{object-position:center 55%}
+.interior-grid[data-filter="selected"] [data-interior-id="the-space-between"],
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{grid-column:1/-1}
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{width:88%;justify-self:center}
+.interior-grid[data-filter="selected"] :is([data-interior-id="the-space-between"],[data-interior-id="the-art-of-stillness"]) .interior-mask{aspect-ratio:auto}
+.interior-grid[data-filter="selected"] :is([data-interior-id="the-space-between"],[data-interior-id="the-art-of-stillness"]) .interior-mask img{height:auto}
+.interior-grid[data-filter="selected"] [data-interior-id="the-space-between"] h3{font-size:clamp(28px,4vw,59px)}
 .portfolio-more{text-align:center}
 .portfolio-more button:not([hidden]){margin-top:clamp(34px,5vw,64px)}
 .light .interior-cta .outline{flex-shrink:0;border-color:var(--navy);color:var(--navy);white-space:normal}
@@ -569,8 +568,8 @@
 .spa-project .spa-realisation-cover{max-width:520px;width:100%;margin-inline:auto}
 .spa-project .spa-realisation-cover figcaption{padding-inline:var(--gutter)}
 @media(max-width:650px){
-  .interior-portfolio .interior-grid,.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link,.stillness-intro,.stillness-gallery,.spa-realisation-gallery{grid-template-columns:1fr}
-  .interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link{gap:0}
+  .interior-portfolio .interior-grid,.stillness-intro,.stillness-gallery,.spa-realisation-gallery{grid-template-columns:1fr}
+  .interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"]{width:100%}
   .interior-portfolio .interior-mask{aspect-ratio:auto}
   .interior-portfolio .interior-mask img{height:auto}
 }
@@ -609,4 +608,14 @@
   .heat-project .heat-opening,.heat-project .heat-gallery{grid-template-columns:1fr}
   .heat-opening-copy{grid-row:1}
   .heat-film{width:min(100%,440px);justify-self:center}
+}
+
+
+.spa-before-gallery,.spa-realisation-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,58px);align-items:start}
+.spa-before-gallery{display:grid;margin-top:clamp(22px,4vw,50px)}
+.spa-project .spa-before{border-top:1px solid var(--line)}
+.spa-project .spa-technical-links{margin-bottom:26px}
+.spa-project .spa-documentation-note{margin-top:16px}
+@media(max-width:650px){
+  .spa-before-gallery,.spa-realisation-gallery,.spa-project .spa-documents-grid{grid-template-columns:1fr}
 }

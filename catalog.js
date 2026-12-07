@@ -425,7 +425,7 @@ window.AOM = {
       "type": "residential",
       "category": "residential",
       "featured": true,
-      "curatedRank": 1,
+      "curatedRank": 2,
       "projectPage": "the-art-of-stillness.html",
       "project": {
         "slug": "the-art-of-stillness",
@@ -773,7 +773,7 @@ window.AOM = {
           ]
         }
       },
-      "curatedRank": 2,
+      "curatedRank": 3,
       "category": "hospitality",
       "featured": true
     },
@@ -1146,13 +1146,13 @@ window.AOM = {
           }
         ]
       },
-      "curatedRank": 3,
+      "curatedRank": 4,
       "category": "residential",
       "featured": true
     },
     {
       "id": "private-spa-bathroom",
-      "image": "private-spa-bathroom/realisation-01.webp",
+      "image": "private-spa-bathroom/design-visualisation.png",
       "title": [
         "Private Spa Bathroom",
         "Private Spa Bathroom",
@@ -1164,9 +1164,9 @@ window.AOM = {
         "slug": "private-spa-bathroom",
         "kind": "study",
         "subtitle": [
-          "Gliwice · Polska",
-          "Gliwice · Poland",
-          "Gliwice · Polonia"
+          "Gliwice, Polska",
+          "Gliwice, Poland",
+          "Gliwice, Polonia"
         ],
         "tagline": [
           "Studium przemiany przestrzeni.",
@@ -1204,9 +1204,9 @@ window.AOM = {
             "Private Spa Bathroom"
           ],
           "alt": [
-            "Private Spa Bathroom — Wizualizacja koncepcji — realizacja w toku",
-            "Private Spa Bathroom — Design visualisation — implementation in progress",
-            "Private Spa Bathroom — Visualización del proyecto — obra en curso"
+            "Wizualizacja prywatnej łazienki z ciepłą paletą, zabudową na wymiar i oświetleniem pośrednim",
+            "Design visualisation of the private bathroom with a warm palette, bespoke joinery and indirect lighting",
+            "Visualización del baño privado con una paleta cálida, mobiliario a medida e iluminación indirecta"
           ]
         },
         "facts": [
@@ -1629,9 +1629,9 @@ window.AOM = {
               "Una nueva mirada al ritual cotidiano."
             ],
             "body": [
-              "Ciepłe, naturalne odcienie, zabudowa na wymiar i miękkie światło tworzą kameralną przestrzeń codziennych rytuałów. Niewielka łazienka zyskuje spokojny, spójny rytm i atmosferę dyskretnej elegancji.",
-              "Warm natural tones, bespoke joinery and soft lighting create an intimate setting for daily rituals. The compact bathroom gains a calm, coherent rhythm and an atmosphere of understated elegance.",
-              "Los tonos cálidos y naturales, el mobiliario a medida y la luz suave crean un espacio íntimo para los rituales diarios. El pequeño baño adquiere un ritmo sereno y una elegancia discreta."
+              "Założeniem było stworzenie kameralnej łazienki na wzór prywatnego spa. To miejsce wyciszenia i regeneracji, w którym codzienne rytuały mają swój spokojny rytm.\n\nNaturalne materiały i faktury, ciepła paleta oraz nastrojowe światło nadają wnętrzu miękkość. Funkcjonalny układ i zabudowa na wymiar porządkują niewielką przestrzeń, zapewniając miejsce na przechowywanie i codzienne czynności.",
+              "The brief was to create an intimate bathroom inspired by a private spa. It gives daily rituals a quieter rhythm and makes room for rest and restoration.\n\nNatural materials and textures, a warm palette and ambient lighting soften the space. A functional layout and bespoke cabinetry make the most of the compact room, with space for storage and everyday use.",
+              "El punto de partida fue crear un baño íntimo inspirado en un spa privado. Un lugar para el descanso y la recuperación, donde los rituales diarios encuentran un ritmo más sereno.\n\nLos materiales y las texturas naturales, la paleta cálida y la iluminación ambiental suavizan el espacio. Una distribución funcional y el mobiliario a medida aprovechan el tamaño reducido del baño y dan cabida al almacenaje y a las tareas cotidianas."
             ]
           },
           "materiality": {
@@ -2140,7 +2140,7 @@ window.AOM = {
           "Distribución del espacio"
         ]
       },
-      "curatedRank": 4,
+      "curatedRank": 5,
       "category": "residential",
       "featured": true
     },
@@ -2940,7 +2940,7 @@ window.AOM = {
       ],
       "type": "residential",
       "isStudy": true,
-      "curatedRank": 5,
+      "curatedRank": 1,
       "projectPage": "the-space-between.html",
       "project": {
         "slug": "the-space-between",
@@ -3475,11 +3475,6 @@ window.AOM = {
                 "La iluminación LED opcional realza el relieve y define la atmósfera del interior."
               ]
             }
-          ],
-          "galleryTitle": [
-            "Sześć kierunków. Wspólna idea.",
-            "Six directions. One shared idea.",
-            "Seis direcciones. Una idea común."
           ],
           "roleTitle": [
             "Art of Meaning × ArtisHeat®",
