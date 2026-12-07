@@ -43,20 +43,21 @@ const sourceSha256='19519ad33cb88b3d0a9f9853dddcdab45252278cec830656a63f0abcd922
    await seek.fill('2');
    await page.waitForFunction(()=>Math.abs(document.querySelector('main video').currentTime-2)<.1&&!document.querySelector('main video').seeking);
    const photos=page.locator('[data-heat-photo]');
-   assert.equal(await photos.count(),3);
+   assert.equal(await photos.count(),6);
    for(const photo of await photos.all()){
     const image=photo.locator('img');
+    await image.scrollIntoViewIfNeeded();
     await image.evaluate(img=>img.decode());
-    assert.match(await image.getAttribute('src'),/artisheat\/0[4-6]-/);
+    assert.match(await image.getAttribute('src'),/artisheat\/(?:0[4-6]-[^/]+\.jpg|0[1-3]-[^/]+\.webp)$/);
    }
    await photos.first().click();
    const viewer=page.locator('#media-dialog[open]');
    await viewer.locator('.heat-viewer img').evaluate(img=>img.decode());
-   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 3');
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 6');
    await viewer.locator('[data-heat-step="1"]').click();
-   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'2 / 3');
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'2 / 6');
    await page.keyboard.press('ArrowLeft');
-   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 3');
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 6');
    await page.keyboard.press('Escape');
    await page.waitForFunction(()=>document.activeElement?.matches('[data-heat-photo="0"]'));
    results.push({width,lang,duration:initial.duration,playback:'passed',seeking:'passed',noAutoplay:true});

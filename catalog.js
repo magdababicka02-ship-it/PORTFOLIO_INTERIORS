@@ -3372,6 +3372,54 @@ window.AOM = {
                   "Concept visualisation of a classical wall composition with a figure, relief and lighting.",
                   "Visualización conceptual de una composición clásica de pared con figura, relieve e iluminación."
                 ]
+              },
+              {
+                "image": "artisheat/01-relief-klasyczny.webp",
+                "width": 2048,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Klasyczny relief",
+                  "Classical relief",
+                  "Relieve clásico"
+                ],
+                "alt": [
+                  "Koncepcja figuratywnej kompozycji ściennej z reliefem i podświetleniem.",
+                  "Concept visualisation of a figurative wall composition with relief and lighting.",
+                  "Visualización conceptual de una composición figurativa de pared con relieve e iluminación."
+                ]
+              },
+              {
+                "image": "artisheat/02-gory-zimowe.webp",
+                "width": 2048,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Górski pejzaż",
+                  "Mountain landscape",
+                  "Paisaje de montaña"
+                ],
+                "alt": [
+                  "Koncepcja górskiego muralu z przestrzennym elementem i podświetleniem.",
+                  "Concept visualisation of a mountain mural with a sculptural element and lighting.",
+                  "Visualización conceptual de un mural de montaña con un elemento escultórico e iluminación."
+                ]
+              },
+              {
+                "image": "artisheat/03-gory-naturalne.webp",
+                "width": 2048,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Naturalna struktura",
+                  "Natural texture",
+                  "Textura natural"
+                ],
+                "alt": [
+                  "Koncepcja kompozycji inspirowanej skałą, z warstwowym pejzażem i światłem.",
+                  "Concept visualisation of a rock-inspired composition with a layered landscape and lighting.",
+                  "Visualización conceptual inspirada en la roca, con un paisaje en capas y luz."
+                ]
               }
             ]
           }
