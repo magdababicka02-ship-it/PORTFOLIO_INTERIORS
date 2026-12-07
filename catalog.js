@@ -2116,9 +2116,9 @@ window.AOM = {
           "Distribución del espacio"
         ]
       },
-      "curatedRank": 5,
+      "curatedRank": 10,
       "category": "residential",
-      "featured": true
+      "featured": false
     },
     {
       "id": "spisak-studio",
@@ -3157,8 +3157,8 @@ window.AOM = {
       "image": "artisheat/04-portret-organiczny.jpg",
       "type": "art-design",
       "category": "art-design",
-      "featured": false,
-      "curatedRank": 10,
+      "featured": true,
+      "curatedRank": 5,
       "projectPage": "murale-3d-z-funkcja-ogrzewania.html",
       "project": {
         "slug": "murale-3d-z-funkcja-ogrzewania",
