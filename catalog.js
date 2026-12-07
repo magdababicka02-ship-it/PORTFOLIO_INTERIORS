@@ -3281,9 +3281,9 @@ window.AOM = {
         "slug": "murale-3d-z-funkcja-ogrzewania",
         "kind": "artisheat",
         "headline": [
-          "Sztuka, która grzeje",
-          "Art that warms",
-          "Arte que calienta"
+          "Kiedy ciepło staje się sztuką",
+          "When warmth becomes art",
+          "Cuando el calor se convierte en arte"
         ],
         "subtitle": "Art of Meaning × ArtisHeat®",
         "status": [
@@ -3297,9 +3297,9 @@ window.AOM = {
           "Art of Meaning × ArtisHeat® · Conceptos"
         ],
         "seoTitle": [
-          "Sztuka, która grzeje",
-          "Art that warms",
-          "Arte que calienta"
+          "Kiedy ciepło staje się sztuką",
+          "When warmth becomes art",
+          "Cuando el calor se convierte en arte"
         ],
         "seoDescription": [
           "Autorskie murale, formy przestrzenne i ogrzewanie połączone w jednej kompozycji ściennej.",
@@ -3307,72 +3307,24 @@ window.AOM = {
           "Murales de autor, formas escultóricas y calefacción integrados en una composición de pared."
         ],
         "hero": {
-          "image": "artisheat/01-relief-klasyczny.jpg",
+          "image": "artisheat/04-portret-organiczny.jpg",
           "width": 2048,
-          "height": 2048,
+          "height": 1143,
           "kind": "visualisation",
           "caption": [
-            "Klasyczny relief",
-            "Classical relief",
-            "Relieve clásico"
+            "Portret i forma organiczna",
+            "Portrait and organic form",
+            "Retrato y forma orgánica"
           ],
           "alt": [
-            "Koncepcja figuratywnej kompozycji ściennej z reliefem i podświetleniem.",
-            "Concept visualisation of a figurative wall composition with relief and lighting.",
-            "Visualización conceptual de una composición figurativa de pared con relieve e iluminación."
+            "Koncepcja portretu połączonego z organiczną formą przestrzenną.",
+            "Concept visualisation of a portrait combined with an organic sculptural form.",
+            "Visualización conceptual de un retrato combinado con una forma escultórica orgánica."
           ]
         },
         "sections": [
           {
             "visuals": [
-              {
-                "image": "artisheat/01-relief-klasyczny.jpg",
-                "width": 2048,
-                "height": 2048,
-                "kind": "visualisation",
-                "caption": [
-                  "Klasyczny relief",
-                  "Classical relief",
-                  "Relieve clásico"
-                ],
-                "alt": [
-                  "Koncepcja figuratywnej kompozycji ściennej z reliefem i podświetleniem.",
-                  "Concept visualisation of a figurative wall composition with relief and lighting.",
-                  "Visualización conceptual de una composición figurativa de pared con relieve e iluminación."
-                ]
-              },
-              {
-                "image": "artisheat/02-gory-zimowe.jpg",
-                "width": 2048,
-                "height": 2048,
-                "kind": "visualisation",
-                "caption": [
-                  "Górski pejzaż",
-                  "Mountain landscape",
-                  "Paisaje de montaña"
-                ],
-                "alt": [
-                  "Koncepcja górskiego muralu z przestrzennym elementem i podświetleniem.",
-                  "Concept visualisation of a mountain mural with a sculptural element and lighting.",
-                  "Visualización conceptual de un mural de montaña con un elemento escultórico e iluminación."
-                ]
-              },
-              {
-                "image": "artisheat/03-gory-naturalne.jpg",
-                "width": 2048,
-                "height": 2048,
-                "kind": "visualisation",
-                "caption": [
-                  "Naturalna struktura",
-                  "Natural texture",
-                  "Textura natural"
-                ],
-                "alt": [
-                  "Koncepcja kompozycji inspirowanej skałą, z warstwowym pejzażem i światłem.",
-                  "Concept visualisation of a rock-inspired composition with a layered landscape and lighting.",
-                  "Visualización conceptual inspirada en la roca, con un paisaje en capas y luz."
-                ]
-              },
               {
                 "image": "artisheat/04-portret-organiczny.jpg",
                 "width": 2048,
@@ -3428,13 +3380,12 @@ window.AOM = {
           "src": "videos/artisheat/intro-9x16.mp4",
           "targetPath": "videos/artisheat/intro-9x16.mp4",
           "aspectRatio": "9:16",
-          "placement": "after_title_before_gallery",
-          "poster": "artisheat/01-relief-klasyczny.jpg",
+          "placement": "opening",
+          "poster": "artisheat/film-poster.webp",
           "controls": true,
           "playsInline": true,
           "autoplay": false,
           "preload": "metadata",
-          "maxWidthPx": 360,
           "emptyState": "poster_without_play_button",
           "caption": {
             "pl": "Wideo o projekcie",

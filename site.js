@@ -218,12 +218,24 @@
     const project=p.project, dressing=project.sections[0];
     return `<article class="matter-project"><header class="wrap matter-title"><p class="matter-index">${esc(text(project.status))}</p><h1>${esc(text(p.title))}</h1></header><div class="matter-opening">${projectVisual(project.hero,'matter-hero',true)}</div><section class="wrap matter-reading" id="koncepcja"><h2>${esc(text(project.introduction.heading))}</h2><div class="project-prose">${paragraphs(project.introduction.body)}</div></section><section class="wrap matter-dressing" id="garderoba"><header><p class="matter-index">02 / ${esc(text(dressing.visuals[0].caption))}</p><h2>${esc(text(dressing.heading))}</h2><div class="project-prose">${paragraphs(dressing.body)}</div></header>${projectVisual(dressing.visuals[0])}</section><div class="wrap matter-links">${link('kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title)),t('Porozmawiajmy o Twoim wnętrzu','Discuss your interior project'),'outline')}${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></article>`;
   }
+  const heatLabels = {
+    play: ['Odtwórz','Play','Reproducir'],
+    pause: ['Wstrzymaj','Pause','Pausar'],
+    seek: ['Pozycja filmu','Video position','Posición del vídeo'],
+    mute: ['Wycisz','Mute','Silenciar'],
+    unmute: ['Włącz dźwięk','Unmute','Activar sonido'],
+    error: ['Nie udało się odtworzyć filmu.','The video could not be played.','No se pudo reproducir el vídeo.'],
+    enlarge: ['Powiększ wizualizację','Enlarge visualisation','Ampliar visualización'],
+    previous: ['Poprzednie zdjęcie','Previous image','Imagen anterior'],
+    next: ['Następne zdjęcie','Next image','Imagen siguiente']
+  };
   function artisHeatProject(p) {
     const project=p.project, copy=project.copy, video=project.introVideo;
     const film=video.src
-      ? `<video controls playsinline preload="metadata" poster="${esc(asset('images/'+video.poster))}" aria-label="${esc(text(project.headline))}"><source src="${esc(/^https?:\/\//.test(video.src)?video.src:asset(video.src))}" type="video/mp4"></video>`
-      : img(video.poster,text(project.hero.alt),'width="'+project.hero.width+'" height="'+project.hero.height+'" fetchpriority="high"');
-    return `<article class="heat-project"><header class="wrap heat-title"><p class="heat-index">${esc(text(project.status))}</p><h1>${esc(text(project.headline))}</h1><p class="heat-partnership">${esc(project.subtitle)}</p></header><section class="wrap heat-introduction" id="koncepcja"><figure class="heat-film">${film}</figure><div class="heat-introduction-copy"><p class="heat-lead">${esc(text(copy.lead))}</p><div class="project-prose">${paragraphs(copy.intro)}</div></div></section><section class="heat-functions"><div class="wrap"><h2>${esc(text(copy.functionsTitle))}</h2><div class="heat-functions-grid">${copy.functions.map((item,i)=>`<div><p class="heat-index">0${i+1}</p><h3>${esc(text(item.title))}</h3><p>${esc(text(item.body))}</p></div>`).join('')}</div></div></section><section class="wrap heat-collection" id="kolekcja"><header><p class="heat-index">Art of Meaning × ArtisHeat®</p><h2>${esc(text(copy.galleryTitle))}</h2></header><div class="heat-gallery">${project.sections[0].visuals.map((visual,i)=>`<div class="heat-view heat-view-${i+1}">${projectVisual(visual)}<h3>${esc(text(visual.caption))}</h3></div>`).join('')}</div></section><section class="heat-collaboration"><div class="wrap heat-collaboration-grid"><div><h2>${esc(text(copy.roleTitle))}</h2><div class="project-prose">${paragraphs(copy.roleBody)}</div><a class="arrow-link" href="${esc(project.partner.website)}" target="_blank" rel="noopener noreferrer">${esc(project.partner.name)} <span aria-hidden="true">→</span></a></div><div><h2>${esc(text(copy.processTitle))}</h2><ol class="heat-process">${copy.process.map(item=>'<li>'+esc(text(item))+'</li>').join('')}</ol></div></div></section><section class="wrap heat-enquiry"><div><p class="heat-index">${esc(text(copy.priceLabel))}</p><p class="heat-price">${new Intl.NumberFormat({pl:'pl-PL',en:'en-GB',es:'es-ES'}[lang],{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0}).format(project.pricing.compositionFrom)}</p><p class="heat-price-note">${esc(text(copy.priceNote))}</p></div><div class="heat-enquiry-links">${link('kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title)),esc(text(copy.cta)),'outline')}<a class="arrow-link" href="${esc(asset(project.offer.path))}" target="_blank" rel="noopener noreferrer">${esc(text(project.offer.label))} <span aria-hidden="true">↓</span></a>${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section></article>`;
+      ? `<video playsinline preload="metadata" width="576" height="1024" poster="${esc(asset('images/'+video.poster))}" aria-label="${esc(text(project.headline))}"><source src="${esc(asset(video.src))}" type="video/mp4"></video><div class="heat-film-controls"><button type="button" data-heat-play><span aria-hidden="true">▷</span><span class="heat-control-label">${text(heatLabels.play)}</span></button><input data-heat-seek type="range" min="0" max="0" step="0.1" value="0" aria-label="${text(heatLabels.seek)}" disabled><button type="button" data-heat-sound>${text(heatLabels.mute)}</button></div><p class="heat-film-error" role="status" hidden>${text(heatLabels.error)}</p>`
+      : img(video.poster,text(project.hero.alt),'width="576" height="1024" fetchpriority="high"');
+    const gallery=project.sections[0].visuals.map((visual,i)=>`<figure class="heat-gallery-item${i===0?' heat-gallery-wide':''}"><button type="button" class="heat-gallery-image" data-heat-photo="${i}" aria-label="${esc(text(heatLabels.enlarge)+': '+text(visual.caption))}">${img(visual.image,text(visual.alt),`width="${visual.width}" height="${visual.height}"`)}</button><figcaption>${esc(text(visual.caption))}</figcaption></figure>`).join('');
+    return `<article class="heat-project"><section class="wrap heat-opening" id="koncepcja"><div class="heat-film">${film}</div><header class="heat-opening-copy"><p class="heat-partnership">${esc(project.subtitle)}</p><h1>${esc(text(project.headline))}</h1><p class="heat-lead">${esc(text(copy.lead))}</p></header></section><section class="wrap heat-collection" id="kolekcja"><header><h2>${esc(text(copy.galleryTitle))}</h2></header><div class="heat-gallery">${gallery}</div></section><section class="heat-functions"><div class="wrap"><h2>${esc(text(copy.functionsTitle))}</h2><div class="heat-functions-grid">${copy.functions.map((item,i)=>`<div><p class="heat-index">0${i+1}</p><h3>${esc(text(item.title))}</h3><p>${esc(text(item.body))}</p></div>`).join('')}</div></div></section><section class="heat-collaboration"><div class="wrap heat-collaboration-grid"><div><h2>${esc(text(copy.roleTitle))}</h2><div class="project-prose">${paragraphs(copy.roleBody)}</div><a class="arrow-link" href="${esc(project.partner.website)}" target="_blank" rel="noopener noreferrer">${esc(project.partner.name)} <span aria-hidden="true">→</span></a></div><div><h2>${esc(text(copy.processTitle))}</h2><ol class="heat-process">${copy.process.map(item=>'<li>'+esc(text(item))+'</li>').join('')}</ol></div></div></section><section class="wrap heat-enquiry"><div><p class="heat-index">${esc(text(copy.priceLabel))}</p><p class="heat-price">${new Intl.NumberFormat({pl:'pl-PL',en:'en-GB',es:'es-ES'}[lang],{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0}).format(project.pricing.compositionFrom)}</p><p class="heat-price-note">${esc(text(copy.priceNote))}</p></div><div class="heat-enquiry-links">${link('kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title)),esc(text(copy.cta)),'outline')}<a class="arrow-link" href="${esc(asset(project.offer.path))}" target="_blank" rel="noopener noreferrer">${esc(text(project.offer.label))} <span aria-hidden="true">↓</span></a>${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section></article>`;
   }
   function natureInRelief(p) {
     const project=p.project, copy=project.copy, video=project.introVideo;
@@ -355,6 +367,66 @@
   dialog.querySelector('.dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());document.getElementById('dialog-content').replaceChildren();resumeVideos.forEach(v=>v.play().catch(()=>{}));resumeVideos=[];opener?.focus();});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
+  if(activeProject?.project.kind==='artisheat'){
+    const film=document.querySelector('.heat-film video');
+    if(film){
+      const play=document.querySelector('[data-heat-play]');
+      const seek=document.querySelector('[data-heat-seek]');
+      const sound=document.querySelector('[data-heat-sound]');
+      const error=document.querySelector('.heat-film-error');
+      const reportError=()=>{error.hidden=false;};
+      const syncPlayback=()=>{
+        play.firstElementChild.textContent=film.paused?'▷':'Ⅱ';
+        play.lastElementChild.textContent=text(film.paused?heatLabels.play:heatLabels.pause);
+      };
+      play.addEventListener('click',()=>{
+        if(film.paused){
+          error.hidden=true;
+          film.play().catch(reportError);
+        }else film.pause();
+      });
+      film.addEventListener('play',syncPlayback);
+      film.addEventListener('pause',syncPlayback);
+      film.addEventListener('error',reportError);
+      film.addEventListener('loadedmetadata',()=>{
+        seek.max=film.duration;
+        seek.disabled=false;
+      });
+      film.addEventListener('timeupdate',()=>{seek.value=film.currentTime;});
+      seek.addEventListener('input',()=>{film.currentTime=Number(seek.value);});
+      sound.addEventListener('click',()=>{
+        film.muted=!film.muted;
+        sound.textContent=text(film.muted?heatLabels.unmute:heatLabels.mute);
+      });
+    }
+    const images=activeProject.project.sections[0].visuals;
+    let current=0;
+    function showHeatPhoto(index){
+      current=(index+images.length)%images.length;
+      const visual=images[current];
+      const viewer=dialog.querySelector('.heat-viewer');
+      const photo=viewer.querySelector('img');
+      photo.src=asset('images/'+visual.image);
+      photo.alt=text(visual.alt);
+      photo.width=visual.width;
+      photo.height=visual.height;
+      viewer.querySelector('#dialog-title').textContent=text(visual.caption);
+      viewer.querySelector('.heat-viewer-count').textContent=`${current+1} / ${images.length}`;
+    }
+    document.querySelectorAll('[data-heat-photo]').forEach(button=>button.addEventListener('click',()=>{
+      film?.pause();
+      openDialog(`<div class="heat-viewer"><img alt=""><div class="heat-viewer-bar"><button type="button" data-heat-step="-1" aria-label="${text(heatLabels.previous)}">←</button><div class="heat-viewer-caption" aria-live="polite"><h2 id="dialog-title"></h2><span class="heat-viewer-count"></span></div><button type="button" data-heat-step="1" aria-label="${text(heatLabels.next)}">→</button></div></div>`,button);
+      showHeatPhoto(Number(button.dataset.heatPhoto));
+      dialog.querySelectorAll('[data-heat-step]').forEach(control=>control.addEventListener('click',()=>showHeatPhoto(current+Number(control.dataset.heatStep))));
+    }));
+    dialog.addEventListener('keydown',event=>{
+      if(!dialog.querySelector('.heat-viewer'))return;
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+        event.preventDefault();
+        showHeatPhoto(current+(event.key==='ArrowLeft'?-1:1));
+      }
+    });
+  }
   document.addEventListener('click',event=>{
     const localButton=event.target.closest('[data-local-video]');
     if(localButton){

@@ -24,26 +24,46 @@ const sourceSha256='19519ad33cb88b3d0a9f9853dddcdab45252278cec830656a63f0abcd922
    await page.setViewportSize({width,height:1000});
    await page.goto(new URL('murale-3d-z-funkcja-ogrzewania.html?lang='+lang,base).href);
    const video=page.locator('main video');await video.scrollIntoViewIfNeeded();
-   assert.equal(await video.count(),1);assert.equal(await page.locator('.heat-film video[controls][playsinline]').count(),1);
+   assert.equal(await video.count(),1);assert.equal(await page.locator('.heat-film video[playsinline]:not([controls])').count(),1);
    assert.equal(await page.locator('main video[autoplay]').count(),0);
    await page.waitForFunction(()=>document.querySelector('main video').readyState>=1);
    const initial=await video.evaluate(v=>({paused:v.paused,width:v.videoWidth,height:v.videoHeight,duration:v.duration,src:v.currentSrc}));
    assert.ok(initial.paused);assert.equal(initial.width,576);assert.equal(initial.height,1024);
    assert.ok(Math.abs(initial.duration-19.458322)<.1);assert.ok(initial.src.endsWith('/assets/videos/artisheat/intro-9x16.mp4'));
-   const box=await page.locator('.heat-film').boundingBox();assert.ok(Math.abs(box.width/box.height-9/16)<.005);
+   const box=await video.boundingBox();assert.ok(Math.abs(box.width/box.height-9/16)<.005);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await video.evaluate(async v=>{v.muted=true;await v.play();});
+   const play=page.locator('[data-heat-play]');
+   const seek=page.locator('[data-heat-seek]');
+   await page.locator('[data-heat-sound]').click();
+   assert.ok(await video.evaluate(v=>v.muted));
+   await play.click();
    await page.waitForFunction(()=>document.querySelector('main video').currentTime>.3);
-   await video.evaluate(v=>{v.pause();v.currentTime=2;});
+   await play.click();
+   assert.ok(await video.evaluate(v=>v.paused));
+   await seek.fill('2');
    await page.waitForFunction(()=>Math.abs(document.querySelector('main video').currentTime-2)<.1&&!document.querySelector('main video').seeking);
-   if(lang==='pl')await page.locator('.heat-introduction').screenshot({path:path.join(root,'previews/artisheat-video-'+(width===390?'mobile':'desktop')+'.png')});
+   const photos=page.locator('[data-heat-photo]');
+   assert.equal(await photos.count(),3);
+   for(const photo of await photos.all()){
+    const image=photo.locator('img');
+    await image.evaluate(img=>img.decode());
+    assert.match(await image.getAttribute('src'),/artisheat\/0[4-6]-/);
+   }
+   await photos.first().click();
+   const viewer=page.locator('#media-dialog[open]');
+   await viewer.locator('.heat-viewer img').evaluate(img=>img.decode());
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 3');
+   await viewer.locator('[data-heat-step="1"]').click();
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'2 / 3');
+   await page.keyboard.press('ArrowLeft');
+   assert.equal(await viewer.locator('.heat-viewer-count').textContent(),'1 / 3');
+   await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>document.activeElement?.matches('[data-heat-photo="0"]'));
    results.push({width,lang,duration:initial.duration,playback:'passed',seeking:'passed',noAutoplay:true});
   }
   await page.goto(new URL('natura-w-reliefie.html?lang=pl',base).href);
   assert.equal(await page.locator('.nature-film video[controls][playsinline]').count(),1);
   assert.deepEqual(errors,[]);
-  const report={date:new Date().toISOString(),sourceSha256,byteIdentical:true,sizeBytes:data.length,rangeHandling:'actual file bytes served with HTTP Range in test',results,natureVideo:'connected separately',browserErrors:errors};
-  fs.writeFileSync(path.join(root,'previews/artisheat-video-checks.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({videoChecks:results.length,playback:'passed',seeking:'passed',sourceBytes:'unchanged',natureVideo:'connected separately',browserErrors:errors}));
+  console.log(JSON.stringify({videoChecks:results.length,playback:'passed',seeking:'passed',sourceBytes:'unchanged',gallery:'passed',natureVideo:'connected separately',browserErrors:errors}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
