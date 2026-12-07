@@ -43,47 +43,24 @@
 .interior-portfolio .filter{min-height:44px}
 .interior-card[data-interior-id="art-of-meaning-artisheat"] .interior-mask>img{object-fit:contain;background:var(--cream)}
 .interior-card[data-interior-id="natura-w-reliefie"] .interior-mask>img{object-fit:contain;background:var(--navy-deep)}
-.nature-project .nature-index{font-size:9px;line-height:1.8;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.nature-project .nature-title{padding-block:65px 45px}
-.nature-project h1{font-size:clamp(42px,6vw,86px);line-height:1.12;margin-top:25px}
-.nature-project .nature-subtitle{font-size:12px;letter-spacing:.07em;margin-top:24px}
-.nature-project h2{font-size:clamp(30px,3.3vw,48px);line-height:1.25}
-.nature-project .nature-introduction{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:center;padding-bottom:80px}
-.nature-project .nature-lead{font:400 clamp(25px,2.5vw,36px)/1.5 var(--serif);max-width:720px}
-.nature-project .project-prose p{font-size:13px;line-height:1.95}
-.nature-project .nature-credit{font-size:10px;line-height:1.9;color:var(--muted);margin-top:30px}
-.nature-project .nature-film{aspect-ratio:9/16;width:100%;max-width:720px;background:var(--navy-deep);border:1px solid var(--line)}
-.nature-project .nature-film img,.nature-project .nature-film video{width:100%;height:100%;object-fit:contain}
-.nature-project .nature-idea{background:var(--cream);color:var(--navy);padding-block:70px}
-.nature-project .nature-idea-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10vw}
-.nature-project .nature-idea-grid .project-prose p:first-child{margin-top:0}
-.nature-project .nature-collection{padding-block:85px 100px}
-.nature-project .nature-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:65px 35px;align-items:start}
-.nature-project .nature-view{min-width:0}
-.nature-project .project-image-open img{height:auto;object-fit:contain;filter:none}
-.nature-project .project-image-action{top:14px;bottom:auto}
-.nature-project .nature-view h3{font:400 11px/1.8 var(--sans);margin-top:14px}
-.nature-project .nature-view-1{grid-column:3/11}
-.nature-project .nature-view-2{grid-column:1/-1}
-.nature-project .nature-view-3{grid-column:1/8}
-.nature-project .nature-view-4{grid-column:8/-1;margin-top:90px}
-.nature-project .nature-closing{background:var(--cream);color:var(--navy);padding-block:75px}
-.nature-project .nature-closing-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10vw}
-.nature-project .nature-closing .project-prose p:first-child{margin-top:0}
-.nature-project .nature-links{display:flex;flex-wrap:wrap;gap:25px 40px;align-items:center;margin-top:30px}
-.nature-project .nature-links .arrow-link{font-size:12px}
-@media(max-width:900px){.nature-project .nature-introduction{grid-template-columns:1fr;gap:35px}.nature-project .nature-film{grid-row:1;justify-self:center}}
-@media(max-width:650px){
- .nature-project .nature-title{padding-block:40px 30px}
- .nature-project h1{font-size:39px}
- .nature-project .nature-introduction,.nature-project .nature-idea-grid,.nature-project .nature-closing-grid{grid-template-columns:1fr;gap:30px}
- .nature-project .nature-film{justify-self:center}
- .nature-project .nature-introduction{padding-bottom:50px}
- .nature-project .nature-idea,.nature-project .nature-closing{padding-block:50px}
- .nature-project .nature-collection{padding-block:50px}
- .nature-project .nature-gallery{grid-template-columns:1fr;gap:35px}
- .nature-project .nature-view{grid-column:auto;margin:0}
-}
+/* Natural Art Compositions */
+.nature-opening{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,6vw,92px);align-items:center;padding-block:clamp(28px,6vw,86px)}
+.nature-title{min-width:0}
+.nature-subtitle{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.nature-title h1{font-size:clamp(38px,5.5vw,81px);line-height:1.07;margin-block:16px 27px;text-wrap:balance}
+.nature-title .project-prose{max-width:49ch}
+.nature-film{position:relative;min-width:0}
+.nature-film video{display:block;width:100%;height:auto;background:var(--navy-deep)}
+.nature-film-control{position:absolute;bottom:12px;right:12px;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--navy-deep);color:var(--cream);cursor:pointer}
+.nature-collection{padding-block:clamp(28px,5vw,76px) clamp(58px,8vw,110px)}
+.nature-collection h2{font-size:clamp(26px,3vw,42px);margin-bottom:clamp(24px,4vw,48px)}
+.nature-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,68px) clamp(18px,3vw,42px)}
+.nature-view{min-width:0}
+.nature-view>p{margin-top:12px;color:var(--muted);font-size:12px}
+.nature-view .project-image-action{top:12px;bottom:auto}
+@media(max-width:850px){.nature-opening{grid-template-columns:1fr}}
+@media(max-width:600px){.nature-gallery{grid-template-columns:1fr}}
+
 .matter-project,.heat-project{background:var(--cream);color:var(--navy)}
 .matter-project .matter-index,.heat-project .heat-index{font-size:9px;line-height:1.8;letter-spacing:.15em;text-transform:uppercase}
 .matter-title{padding-block:65px 45px}

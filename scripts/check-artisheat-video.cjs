@@ -63,7 +63,7 @@ const sourceSha256='19519ad33cb88b3d0a9f9853dddcdab45252278cec830656a63f0abcd922
    results.push({width,lang,duration:initial.duration,playback:'passed',seeking:'passed',noAutoplay:true});
   }
   await page.goto(new URL('natura-w-reliefie.html?lang=pl',base).href);
-  assert.equal(await page.locator('.nature-film video[controls][playsinline]').count(),1);
+  assert.equal(await page.locator('.nature-film video[muted][loop][playsinline]').count(),1);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({videoChecks:results.length,playback:'passed',seeking:'passed',sourceBytes:'unchanged',gallery:'passed',natureVideo:'connected separately',browserErrors:errors}));
  }finally{await browser.close();}

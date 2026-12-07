@@ -1,50 +1,58 @@
-const {chromium}=require('playwright');
-const assert=require('assert/strict');
-const fs=require('fs');
-const path=require('path');
-const crypto=require('crypto');
-const root=path.resolve(__dirname,'..');
-const base=process.env.AOM_BASE_URL||'http://127.0.0.1:4173/';
-const data=fs.readFileSync(path.join(root,'assets/videos/nature-relief/intro-slow.mp4'));
-const processedSha256='a2b2fe539d18d7f7a6d231d8844d3055d2a0fa0cc2446529eec9d29fc329b474';
-(async()=>{
- assert.equal(crypto.createHash('sha256').update(data).digest('hex'),processedSha256);
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'archive/nature-relief-originals/video/intro-original.mp4'))).digest('hex'),'1a447eaa6033a90646c18d48ec2b003d036e35c00dafc81f94859bc16c452991');
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
- try{
-  const page=await browser.newPage({reducedMotion:'reduce'}),errors=[],results=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  // Python's basic preview server lacks HTTP Range. Serve the actual processed bytes
-  // with standard byte ranges so seeking is tested under normal media-host conditions.
-  await page.route('**/assets/videos/nature-relief/intro-slow.mp4',route=>{
-   const range=route.request().headers().range?.match(/bytes=(\d+)-(\d*)/);
-   const start=range?Number(range[1]):0,end=range&&range[2]?Math.min(Number(range[2]),data.length-1):data.length-1;
-   return route.fulfill({status:range?206:200,headers:{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':String(end-start+1),...(range?{'Content-Range':`bytes ${start}-${end}/${data.length}`}:{})},body:data.subarray(start,end+1)});
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+const base = process.env.AOM_BASE_URL || 'http://127.0.0.1:4173/';
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
+    args: ['--no-sandbox']
   });
-  for(const width of [390,1440])for(const lang of ['pl','en','es']){
-   await page.setViewportSize({width,height:1000});
-   await page.goto(new URL('natura-w-reliefie.html?lang='+lang,base).href);
-   const video=page.locator('main video');await video.scrollIntoViewIfNeeded();
-   assert.equal(await video.count(),1);assert.equal(await page.locator('.nature-film video[controls][playsinline]').count(),1);
-   assert.equal(await page.locator('main video[autoplay]').count(),0);
-   await page.waitForFunction(()=>document.querySelector('main video').readyState>=1);
-   const initial=await video.evaluate(v=>({paused:v.paused,width:v.videoWidth,height:v.videoHeight,duration:v.duration,src:v.currentSrc}));
-   assert.ok(initial.paused);assert.equal(initial.width,1440);assert.equal(initial.height,1440);
-   assert.ok(Math.abs(initial.duration-6.458333)<.1);assert.ok(initial.src.endsWith('/assets/videos/nature-relief/intro-slow.mp4'));
-   const box=await page.locator('.nature-film').boundingBox();assert.ok(Math.abs(box.width/box.height-1)<.005);assert.ok(box.width<=720);if(width===1440)assert.ok(box.width>=600,'Film is larger than the previous 310px column');
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await video.evaluate(async v=>{v.muted=true;await v.play();});
-   await page.waitForFunction(()=>document.querySelector('main video').currentTime>.3);
-   await video.evaluate(v=>{v.pause();v.currentTime=2;});
-   await page.waitForFunction(()=>Math.abs(document.querySelector('main video').currentTime-2)<.1&&!document.querySelector('main video').seeking);
-   if(lang==='pl')await page.locator('.nature-introduction').screenshot({path:path.join(root,'previews/nature-video-'+(width===390?'mobile':'desktop')+'.png')});
-   results.push({width,lang,displayWidth:box.width,duration:initial.duration,playback:'passed',seeking:'passed',noAutoplay:true});
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const url = new URL('natura-w-reliefie.html', base);
+    for (const [width, lang] of [[1440, 'pl'], [900, 'en'], [390, 'es']]) {
+      await page.setViewportSize({ width, height: 900 });
+      url.searchParams.set('lang', lang);
+      await page.goto(url.href);
+      const film = page.locator('.nature-film video');
+      await page.waitForFunction(() => {
+        const video = document.querySelector('.nature-film video');
+        return video.muted && video.loop && video.autoplay && !video.paused && video.currentTime > .2;
+      });
+      const metadata = await film.evaluate(video => ({
+        width: video.videoWidth, height: video.videoHeight, src: video.currentSrc
+      }));
+      assert.equal(metadata.width / metadata.height, 1);
+      assert.ok(metadata.src.endsWith('/assets/videos/nature-relief/natural-compositions.mp4'));
+      if (lang === 'pl') {
+        await page.waitForFunction(() => document.querySelector('.nature-film video').currentTime > 4.5);
+        await page.waitForFunction(() => document.querySelector('.nature-film video').currentTime < .8);
+      }
+      await page.locator('.nature-film-control').click();
+      assert.ok(await film.evaluate(video => video.paused));
+      const images = page.locator('.nature-gallery img');
+      assert.equal(await images.count(), 4);
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate(img => img.decode());
+      }
+      await page.locator('.nature-gallery button').first().click();
+      await page.locator('#media-dialog[open] img').waitFor();
+      await page.keyboard.press('Escape');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      console.log(lang, width, 'film and gallery passed');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    assert.ok(await page.locator('.nature-film video').evaluate(video => video.paused && !video.autoplay));
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
   }
-  await page.goto(new URL('murale-3d-z-funkcja-ogrzewania.html?lang=pl',base).href);
-  assert.equal(await page.locator('.heat-film video[controls][playsinline]').count(),1);
-  assert.deepEqual(errors,[]);
-  const report={date:new Date().toISOString(),processedSha256,originalRetained:true,encodedSpeed:0.8,fullFrame:true,sizeBytes:data.length,rangeHandling:'actual file bytes served with HTTP Range in test',results,artisHeatVideo:'unchanged',browserErrors:errors};
-  fs.writeFileSync(path.join(root,'previews/nature-video-checks.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({videoChecks:results.length,playback:'passed',seeking:'passed',slowdown:'0.8×, original retained',artisHeatVideo:'unchanged',browserErrors:errors}));
- }finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exit(1)});
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

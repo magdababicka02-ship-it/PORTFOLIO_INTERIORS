@@ -3464,7 +3464,7 @@ window.AOM = {
         "Nature in Relief",
         "Naturaleza en relieve"
       ],
-      "image": "nature-relief/01-lobby-portal.jpg",
+      "image": "nature-relief/portret-i-relief.webp",
       "category": "art-design",
       "type": "art-design",
       "featured": false,
@@ -3479,9 +3479,9 @@ window.AOM = {
           "Estudio conceptual"
         ],
         "subtitle": [
-          "Drewno, mech i malarstwo",
-          "Wood, moss and painting",
-          "Madera, musgo y pintura"
+          "Natural Art Compositions",
+          "Natural Art Compositions",
+          "Composiciones artísticas naturales"
         ],
         "shortStatus": [
           "Studium koncepcyjne",
@@ -3494,157 +3494,115 @@ window.AOM = {
           "Proyectos desarrollados en el marco de una colaboración conceptual."
         ],
         "seoTitle": [
-          "Natura w reliefie",
-          "Nature in Relief",
-          "Naturaleza en relieve"
+          "Natura w reliefie | Natural Art Compositions",
+          "Nature in Relief | Natural Art Compositions",
+          "Naturaleza en relieve | Composiciones artísticas naturales"
         ],
         "seoDescription": [
-          "Kolekcja koncepcji ściennych łączących malarstwo, przestrzenną formę drewna i fakturę mchu.",
-          "A collection of wall concepts combining painting, sculptural wooden forms and the texture of moss.",
-          "Una colección de conceptos murales que combina pintura, formas escultóricas de madera y la textura del musgo."
+          "Autorskie kompozycje i instalacje ścienne z naturalnego drewna, stabilizowanego mchu i organicznych faktur.",
+          "Original compositions and wall installations in natural wood, preserved moss and organic textures.",
+          "Composiciones de autor e instalaciones murales con madera natural, musgo preservado y texturas orgánicas."
         ],
         "hero": {
-          "image": "nature-relief/01-lobby-portal.jpg",
+          "image": "nature-relief/portret-i-relief.webp",
           "width": 2048,
           "height": 2048,
           "kind": "visualisation",
           "caption": [
-            "Portal natury",
-            "Nature portal",
-            "Portal de naturaleza"
+            "Portret i relief",
+            "Portrait and relief",
+            "Retrato y relieve"
           ],
           "alt": [
-            "Koncepcja lobby z wirową kompozycją malarską, drewnianą formą, mchem i podświetleniem.",
-            "Lobby concept with a swirling painted composition, a wooden form, moss and lighting.",
-            "Concepto de vestíbulo con composición pictórica en espiral, forma de madera, musgo e iluminación."
+            "Malarski portret połączony z reliefem drewna i pasmami mchu",
+            "Painted portrait with sculpted wood relief and bands of moss",
+            "Retrato pintado con relieve de madera y vetas de musgo"
           ]
         },
         "sections": [
           {
             "visuals": [
               {
-                "image": "nature-relief/01-lobby-portal.jpg",
+                "image": "nature-relief/portret-i-relief.webp",
                 "width": 2048,
                 "height": 2048,
                 "kind": "visualisation",
                 "caption": [
-                  "Portal natury",
-                  "Nature portal",
-                  "Portal de naturaleza"
+                  "Portret i relief",
+                  "Portrait and relief",
+                  "Retrato y relieve"
                 ],
                 "alt": [
-                  "Koncepcja lobby z wirową kompozycją malarską, drewnianą formą, mchem i podświetleniem.",
-                  "Lobby concept with a swirling painted composition, a wooden form, moss and lighting.",
-                  "Concepto de vestíbulo con composición pictórica en espiral, forma de madera, musgo e iluminación."
+                  "Malarski portret połączony z reliefem drewna i pasmami mchu",
+                  "Painted portrait with sculpted wood relief and bands of moss",
+                  "Retrato pintado con relieve de madera y vetas de musgo"
                 ]
               },
               {
-                "image": "nature-relief/02-salon-pejzaz.jpg",
+                "image": "nature-relief/lesny-pejzaz.webp",
                 "width": 2048,
-                "height": 1143,
+                "height": 2048,
                 "kind": "visualisation",
                 "caption": [
                   "Leśny pejzaż",
-                  "Forest landscape",
+                  "Woodland landscape",
                   "Paisaje forestal"
                 ],
                 "alt": [
-                  "Koncepcja salonu łącząca leśny pejzaż malarski z przestrzenną formą drewna i mchem.",
-                  "Living room concept combining a painted forest landscape with a sculptural wooden form and moss.",
-                  "Concepto de salón que combina un paisaje forestal pintado con una forma escultórica de madera y musgo."
+                  "Leśne malowidło za sofą, ujęte w rzeźbiarskie formy z drewna i mchu",
+                  "Woodland mural behind a sofa, framed by sculptural forms in wood and moss",
+                  "Mural de un bosque detrás de un sofá, enmarcado por formas escultóricas de madera y musgo"
                 ]
               },
               {
-                "image": "nature-relief/03-studio-fale.jpg",
+                "image": "nature-relief/morskie-formy.webp",
                 "width": 2048,
                 "height": 2048,
                 "kind": "visualisation",
                 "caption": [
-                  "Rytm fal",
-                  "Rhythm of waves",
-                  "Ritmo de olas"
+                  "Morskie formy",
+                  "Coastal forms",
+                  "Formas marinas"
                 ],
                 "alt": [
-                  "Koncepcja przestrzeni jogi z malarskim motywem fal, drewnem i mchem.",
-                  "Yoga space concept with a painted wave motif, wood and moss.",
-                  "Concepto de espacio de yoga con motivo de olas pintadas, madera y musgo."
+                  "Malowidło z falami i organiczne formy reliefu w jasnym wnętrzu",
+                  "Painted waves and organic relief in a softly lit interior",
+                  "Olas pintadas y relieve orgánico en un interior luminoso"
                 ]
               },
               {
-                "image": "nature-relief/04-lobby-postac.jpg",
+                "image": "nature-relief/organiczne-drzewo.webp",
                 "width": 2048,
                 "height": 2048,
                 "kind": "visualisation",
                 "caption": [
-                  "Postać i natura",
-                  "Figure and nature",
-                  "Figura y naturaleza"
+                  "Organiczne drzewo",
+                  "Sculptural tree",
+                  "Árbol escultórico"
                 ],
                 "alt": [
-                  "Koncepcja lobby z motywem postaci, organiczną formą drewnianą i akcentami mchu.",
-                  "Lobby concept featuring a figure, an organic wooden form and moss accents.",
-                  "Concepto de vestíbulo con una figura, una forma orgánica de madera y acentos de musgo."
+                  "Przestrzenna kompozycja drzewa z drewna i mchu przy stole jadalnianym",
+                  "Sculptural tree in wood and moss beside a dining table",
+                  "Árbol escultórico de madera y musgo junto a una mesa de comedor"
                 ]
               }
             ]
           }
         ],
         "introVideo": {
-          "src": "videos/nature-relief/intro-slow.mp4",
-          "targetPath": "videos/nature-relief/intro-slow.mp4",
-          "aspectRatio": "1:1",
-          "placement": "after_title_before_gallery",
-          "poster": "nature-relief/01-lobby-portal.jpg",
-          "controls": true,
-          "playsInline": true,
-          "autoplay": false,
-          "preload": "metadata",
-          "maxWidthPx": 720,
-          "emptyState": "poster_without_play_button",
-          "caption": {
-            "pl": "Wideo o kolekcji",
-            "en": "Collection video"
-          },
-          "encodedPlaybackSpeed": 0.8
+          "src": "videos/nature-relief/natural-compositions.mp4",
+          "poster": "nature-relief/natural-compositions-poster.webp",
+          "width": 1440,
+          "height": 1440
         },
         "price": null,
         "productionLeadTime": null,
         "technicalSpecification": null,
         "copy": {
-          "lead": [
-            "Kolekcja koncepcji ściennych łączących malarstwo, przestrzenną formę drewna i fakturę mchu.",
-            "A collection of wall concepts combining painting, sculptural wooden forms and the texture of moss.",
-            "Una colección de conceptos murales que combina pintura, formas escultóricas de madera y la textura del musgo."
-          ],
           "intro": [
-            "Punktem wyjścia jest relacja obrazu z architekturą. Malarskie pejzaże, motywy drzew, fale i postaci przechodzą w elementy przestrzenne. Drewno wyznacza rytm kompozycji, mech wprowadza kontrast faktur, a światło podkreśla jej głębię.",
-            "The starting point is the relationship between the image and its architectural setting. Painted landscapes, tree motifs, waves and figures extend into sculptural elements. Wood gives rhythm to the composition, moss introduces contrasting textures, and lighting reveals its depth.",
-            "El punto de partida es la relación entre la imagen y su entorno arquitectónico. Los paisajes pintados, los árboles, las olas y las figuras se prolongan en elementos escultóricos. La madera marca el ritmo, el musgo introduce contrastes de textura y la luz revela la profundidad."
-          ],
-          "ideaTitle": [
-            "Od malowidła do formy przestrzennej",
-            "From painting to sculptural form",
-            "De la pintura a la forma escultórica"
-          ],
-          "idea": [
-            "W tej serii ściana staje się częścią opowieści wnętrza. Organiczne linie mogą podążać za ruchem gałęzi, nurtem wody lub układem malarskich warstw. Przestrzenne akcenty są komponowane razem z obrazem i otoczeniem, tak aby tworzyć wspólną całość.",
-            "In this series, the wall becomes part of the interior’s story. Organic lines may follow branching trees, flowing water or layers of painted colour. Sculptural accents are composed together with the painting and its surroundings to create a coherent whole.",
-            "En esta serie, la pared forma parte del relato del interior. Las líneas orgánicas siguen las ramas, el fluir del agua o las capas de color. Los acentos escultóricos se componen junto con la pintura y el entorno para crear un conjunto coherente."
-          ],
-          "applicationsTitle": [
-            "Dla wnętrz prywatnych i hospitality",
-            "Private interiors and hospitality",
-            "Interiores privados y hospitality"
-          ],
-          "applications": [
-            "Wizualizacje pokazują możliwe zastosowania w salonach, jadalniach, sypialniach, lobby i przestrzeniach wellness. Są punktem wyjścia do rozmowy o kompozycji odpowiadającej konkretnemu wnętrzu.",
-            "The visualisations explore possible applications in living rooms, dining rooms, bedrooms, lobbies and wellness spaces. They provide a starting point for discussing a composition that responds to a particular interior.",
-            "Las visualizaciones exploran posibles aplicaciones en salones, comedores, dormitorios, vestíbulos y espacios de bienestar. Son un punto de partida para una composición que responda a cada interior."
-          ],
-          "cta": [
-            "Porozmawiajmy o koncepcji",
-            "Discuss a concept",
-            "Hablar de un concepto"
+            "Autorskie kompozycje przestrzenne łączące wysokiej jakości naturalne drewno, stabilizowany mech, organiczne faktury oraz elementy sztuki. Różnorodność gatunków drewna, ich usłojenia, wybarwienia i sposobów wykończenia pozwala tworzyć zarówno subtelne, minimalistyczne formy, jak i wyraziste instalacje o rzeźbiarskim charakterze.\n\nKompozycje mogą być wzbogacone o autorskie malarstwo, ręcznie formowane reliefy, struktury mineralne, metaliczne akcenty oraz zintegrowane oświetlenie. Każda realizacja projektowana jest indywidualnie pod względem skali, kolorystyki, materiałów i formy — od kameralnych obiektów artystycznych po wielkoformatowe instalacje ścienne.",
+            "Original sculptural compositions bring together high-quality natural wood, preserved moss, organic textures and elements of art. The variety of wood species, grains, tones and finishes lends itself to both subtle, minimalist forms and expressive sculptural installations.\n\nThe compositions can incorporate original painting, hand-shaped reliefs, mineral textures, metallic accents and integrated lighting. Each piece is designed individually in scale, palette, materials and form, from intimate art objects to large-scale wall installations.",
+            "Composiciones escultóricas de autor que combinan madera natural de alta calidad, musgo preservado, texturas orgánicas y elementos artísticos. La diversidad de especies de madera, vetas, tonalidades y acabados permite crear formas sutiles y minimalistas, así como instalaciones escultóricas de gran expresividad.\n\nLas composiciones pueden incorporar pintura de autor, relieves modelados a mano, texturas minerales, acentos metálicos e iluminación integrada. La escala, la paleta, los materiales y la forma se definen para cada pieza, desde objetos artísticos íntimos hasta instalaciones murales de gran formato."
           ]
         }
       }

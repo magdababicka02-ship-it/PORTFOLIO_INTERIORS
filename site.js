@@ -242,13 +242,15 @@
     const gallery=project.sections[0].visuals.map((visual,i)=>`<figure class="heat-gallery-item${i===0?' heat-gallery-wide':''}"><button type="button" class="heat-gallery-image" data-heat-photo="${i}" aria-label="${esc(text(heatLabels.enlarge)+': '+text(visual.caption))}">${img(visual.image,text(visual.alt),`width="${visual.width}" height="${visual.height}"`)}</button><figcaption>${esc(text(visual.caption))}</figcaption></figure>`).join('');
     return `<article class="heat-project"><section class="wrap heat-opening" id="koncepcja"><div class="heat-film">${film}</div><header class="heat-opening-copy"><p class="heat-partnership">${esc(project.subtitle)}</p><h1>${esc(text(project.headline))}</h1><p class="heat-lead">${esc(text(copy.lead))}</p></header></section><section class="wrap heat-collection" id="kolekcja" aria-label="${text(['Galeria ArtisHeat','ArtisHeat gallery','Galería ArtisHeat'])}"><div class="heat-gallery">${gallery}</div></section><section class="heat-functions"><div class="wrap"><h2>${esc(text(copy.functionsTitle))}</h2><div class="heat-functions-grid">${copy.functions.map((item,i)=>`<div><p class="heat-index">0${i+1}</p><h3>${esc(text(item.title))}</h3><p>${esc(text(item.body))}</p></div>`).join('')}</div></div></section><section class="heat-collaboration"><div class="wrap heat-collaboration-grid"><div><h2>${esc(text(copy.roleTitle))}</h2><div class="project-prose">${paragraphs(copy.roleBody)}</div><a class="arrow-link" href="${esc(project.partner.website)}" target="_blank" rel="noopener noreferrer">${esc(project.partner.name)} <span aria-hidden="true">→</span></a></div><div><h2>${esc(text(copy.processTitle))}</h2><ol class="heat-process">${copy.process.map(item=>'<li>'+esc(text(item))+'</li>').join('')}</ol></div></div></section><section class="wrap heat-enquiry"><div><p class="heat-index">${esc(text(copy.priceLabel))}</p><p class="heat-price">${new Intl.NumberFormat({pl:'pl-PL',en:'en-GB',es:'es-ES'}[lang],{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0}).format(project.pricing.compositionFrom)}</p><p class="heat-price-note">${esc(text(copy.priceNote))}</p></div><div class="heat-enquiry-links">${link('kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title)),esc(text(copy.cta)),'outline')}<a class="arrow-link" href="${esc(asset(project.offer.path))}" target="_blank" rel="noopener noreferrer">${esc(text(project.offer.label))} <span aria-hidden="true">↓</span></a>${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section></article>`;
   }
+  const natureFilmLabels = {
+    play: ['Odtwórz film','Play film','Reproducir vídeo'],
+    pause: ['Wstrzymaj film','Pause film','Pausar vídeo']
+  };
   function natureInRelief(p) {
-    const project=p.project, copy=project.copy, video=project.introVideo;
-    const filmRatio=/^\d+:\d+$/.test(video.aspectRatio)?video.aspectRatio.replace(':','/'):'9/16';
-    const film=video.src
-      ? `<video controls playsinline preload="metadata" poster="${esc(asset('images/'+video.poster))}" aria-label="${esc(text(p.title))}"><source src="${esc(/^https?:\/\//.test(video.src)?video.src:asset(video.src))}" type="video/mp4"></video>`
-      : img(video.poster,text(project.hero.alt),'width="'+project.hero.width+'" height="'+project.hero.height+'" fetchpriority="high"');
-    return `<article class="nature-project"><header class="wrap nature-title"><p class="nature-index">${esc(text(project.status))}</p><h1>${esc(text(p.title))}</h1><p class="nature-subtitle">${esc(text(project.subtitle))}</p></header><section class="wrap nature-introduction" id="koncepcja"><div><p class="nature-lead">${esc(text(copy.lead))}</p><div class="project-prose">${paragraphs(copy.intro)}</div><p class="nature-credit">${esc(text(project.credit))}</p></div><figure class="nature-film" style="aspect-ratio:${filmRatio}">${film}</figure></section><section class="nature-idea"><div class="wrap nature-idea-grid"><h2>${esc(text(copy.ideaTitle))}</h2><div class="project-prose">${paragraphs(copy.idea)}</div></div></section><section class="wrap nature-collection" id="kolekcja"><div class="nature-gallery">${project.sections[0].visuals.map((visual,i)=>`<div class="nature-view nature-view-${i+1}">${projectVisual(visual)}<h3>${esc(text(visual.caption))}</h3></div>`).join('')}</div></section><section class="nature-closing"><div class="wrap nature-closing-grid"><h2>${esc(text(copy.applicationsTitle))}</h2><div><div class="project-prose">${paragraphs(copy.applications)}</div><div class="nature-links">${link('kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title)),esc(text(copy.cta)),'outline')}${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></div></div></section></article>`;
+    const project=p.project, video=project.introVideo;
+    const galleryTitle=text(['Kierunki kompozycyjne','Composition studies','Estudios de composición']);
+    return `<article class="nature-project"><section class="wrap nature-opening" id="koncepcja"><div class="nature-film"><video muted loop playsinline preload="auto" width="${video.width}" height="${video.height}" poster="${esc(asset('images/'+video.poster))}" aria-label="${esc(text(p.title))}"><source src="${esc(asset(video.src))}" type="video/mp4"></video><button class="nature-film-control" type="button" aria-label="${esc(text(natureFilmLabels.play))}"><span aria-hidden="true">▷</span></button></div><header class="nature-title"><p class="nature-subtitle">${esc(text(project.subtitle))}</p><h1>${esc(text(p.title))}</h1><div class="project-prose">${paragraphs(project.copy.intro)}</div></header></section>
+      <section class="wrap nature-collection" id="kolekcja" aria-labelledby="nature-gallery-title"><h2 id="nature-gallery-title">${esc(galleryTitle)}</h2><div class="nature-gallery">${project.sections[0].visuals.map(visual=>`<div class="nature-view">${projectVisual(visual)}<p>${esc(text(visual.caption))}</p></div>`).join('')}</div></section></article>`;
   }
   function designComparison(fullFrame = true) {
     const study=midnightGarden.project.comparison;
@@ -374,6 +376,24 @@
   dialog.querySelector('.dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());document.getElementById('dialog-content').replaceChildren();resumeVideos.forEach(v=>v.play().catch(()=>{}));resumeVideos=[];opener?.focus();});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
+  const natureFilm=document.querySelector('.nature-film video');
+  if(natureFilm){
+    const button=document.querySelector('.nature-film-control');
+    const sync=()=>{
+      button.firstElementChild.textContent=natureFilm.paused?'▷':'Ⅱ';
+      button.setAttribute('aria-label',text(natureFilm.paused?natureFilmLabels.play:natureFilmLabels.pause));
+    };
+    const play=()=>natureFilm.play().catch(sync);
+    button.addEventListener('click',()=>natureFilm.paused?play():natureFilm.pause());
+    natureFilm.addEventListener('play',sync);
+    natureFilm.addEventListener('pause',sync);
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(!motion.matches){
+      natureFilm.autoplay=true;
+      play();
+    }
+    motion.addEventListener('change',()=>{if(motion.matches)natureFilm.pause();});
+  }
   if(activeProject?.project.kind==='artisheat'){
     const film=document.querySelector('.heat-film video');
     if(film){
