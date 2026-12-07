@@ -41,8 +41,6 @@
 .interior-card[data-interior-id="spisak-studio"]{max-width:600px}
 .interior-portfolio .filters{flex-wrap:wrap;gap:8px 23px}
 .interior-portfolio .filter{min-height:44px}
-.interior-card[data-interior-id="art-of-meaning-artisheat"] .interior-mask>img{object-fit:contain;background:var(--cream)}
-.interior-card[data-interior-id="natura-w-reliefie"] .interior-mask>img{object-fit:contain;background:var(--navy-deep)}
 /* Natural Art Compositions */
 .nature-opening{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,6vw,92px);align-items:center;padding-block:clamp(28px,6vw,86px)}
 .nature-title{min-width:0}
@@ -516,6 +514,8 @@
 .interior-portfolio .interior-card-link{display:block;color:inherit;text-decoration:none}
 .interior-portfolio .interior-mask{aspect-ratio:1.65}
 .interior-portfolio .interior-mask img{display:block;width:100%;height:100%;object-fit:cover}
+.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask{aspect-ratio:auto}
+.interior-portfolio :is([data-interior-id="art-of-meaning-artisheat"],[data-interior-id="natura-w-reliefie"]) .interior-mask>img{height:auto}
 .interior-portfolio .interior-card:hover .interior-mask>img{filter:brightness(.94)}
 .interior-portfolio .interior-card-copy{position:relative;padding:19px 36px 0 0}
 .interior-card-meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:10px;letter-spacing:.11em;text-transform:uppercase}
