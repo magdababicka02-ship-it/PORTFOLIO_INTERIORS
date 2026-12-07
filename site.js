@@ -138,7 +138,7 @@
       'An original ceiling painting integrated into the architecture of the living room.',
       'Una pintura de techo de autor integrada en la arquitectura del salón.'
     ]) : '';
-    return `<article class="interior-card" data-interior-type="${esc(p.category)}" data-interior-id="${p.id}"><a class="interior-card-link" href="${esc(href(p.projectPage))}"><div class="interior-mask">${img(p.image,visual?text(visual.alt):text(p.title),attributes+(isFlagship?' fetchpriority="high"':''))}</div><div class="interior-card-copy"><div class="interior-card-meta"><span>${String(p.curatedRank).padStart(2,'0')}</span><span>${esc(text(interiorCategories[p.category]))}</span></div><h3>${title}</h3><p>${esc(text(p.project.shortStatus))}</p>${summary?'<p>'+esc(summary)+'</p>':''}<span class="interior-card-arrow" aria-hidden="true">→</span></div></a></article>`;
+    return `<article class="interior-card" data-interior-type="${esc(p.category)}" data-interior-id="${p.id}"><a class="interior-card-link" href="${esc(href(p.projectPage))}"><div class="interior-mask">${img(p.image,visual?text(visual.alt):text(p.title),attributes+(isFlagship?' fetchpriority="high"':''))}</div><div class="interior-card-copy"><div class="interior-card-meta"><span>${String(p.curatedRank).padStart(2,'0')}</span><span>${esc(text(p.cardCategory ?? interiorCategories[p.category]))}</span></div><h3>${title}</h3><p>${esc(text(p.project.shortStatus))}</p>${summary?'<p>'+esc(summary)+'</p>':''}<span class="interior-card-arrow" aria-hidden="true">→</span></div></a></article>`;
   }
   function interiorCollection(items) {
     return items.slice().sort((a,b)=>a.curatedRank-b.curatedRank).map(interiorCard).join('');

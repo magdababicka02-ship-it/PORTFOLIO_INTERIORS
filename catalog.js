@@ -2122,7 +2122,7 @@ window.AOM = {
     },
     {
       "id": "spisak-studio",
-      "type": "art-design",
+      "type": "hospitality",
       "curatedRank": 9,
       "image": "spisak-studio/02_studio_overview.jpg",
       "title": [
@@ -2145,14 +2145,14 @@ window.AOM = {
           "Katowice, Polonia"
         ],
         "status": [
-          "Studio fotograficzne / koncepcja aranżacji i kierunek kreatywny",
-          "Photography studio / Interior Concept & Creative Direction",
-          "Estudio fotográfico / concepto de interiorismo y dirección creativa"
+          "Realizacja",
+          "Realisation",
+          "Proyecto realizado"
         ],
         "shortStatus": [
-          "Studium koncepcyjne",
-          "Concept study",
-          "Estudio conceptual"
+          "Realizacja",
+          "Realisation",
+          "Proyecto realizado"
         ],
         "seoTitle": [
           "Spisak Studio Katowice | Projekt aranżacji studia fotograficznego",
@@ -2182,9 +2182,9 @@ window.AOM = {
         },
         "opening": {
           "label": [
-            "Przestrzeń kreatywna · Studium koncepcyjne",
-            "Creative space · Concept study",
-            "Espacio creativo · Estudio conceptual"
+            "Wnętrze komercyjne",
+            "Hospitality & Commercial",
+            "Interior comercial"
           ],
           "body": [
             "Spisak Studio to przestrzeń fotograficzna, której charakter zmienia się wraz ze światłem, aranżacją i rytmem sesji. W jednym wnętrzu powstały trzy odmienne nastroje: jasny, naturalny set, kameralna scena wieczorna oraz kontrastowa strefa editorialowa.",
@@ -2443,8 +2443,13 @@ window.AOM = {
           ]
         }
       },
-      "category": "art-design",
-      "featured": false
+      "category": "hospitality",
+      "featured": false,
+      "cardCategory": [
+        "Wnętrze komercyjne",
+        "Hospitality & Commercial",
+        "Interior comercial"
+      ]
     },
     {
       "id": "ceremonial-arrival",
