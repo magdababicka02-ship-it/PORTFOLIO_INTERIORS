@@ -34,6 +34,7 @@
   function testimonials() {
     return '<section class="light reviews-section"><div class="wrap">'+eyebrow(t('Opinie','Testimonials'))+'<h2>'+t('Sztuka w osobistych historiach.','Art in personal stories.')+'</h2><div class="reviews-grid">'+AOM.paintings.filter(p=>p.testimonial).map(p=>reviewMarkup(p.testimonial,text(p.title))).join('')+'</div></div></section>';
   }
+  const stillness = AOM.interiors.find(p=>p.id==='the-art-of-stillness');
   const midnightGarden = AOM.interiors.find(p=>p.project?.slug==='midnight-garden');
   const interiorFilterKeys=['selected','all','residential','hospitality','art-design'];
   const requestedInteriorFilter=new URL(location.href).searchParams.get('filter');
@@ -83,7 +84,7 @@
     const areas = [
       ["murale.html","Magda-patrzy-na-mural.avif",t("Murale Artystyczne","Artistic Murals"),t("Ręcznie malowane ściany, które nadają przestrzeni sens, głębię i osobisty wymiar.","Hand-painted walls that give a space meaning, depth and a personal dimension.")],
       ["obrazy-na-zamowienie.html","business-darling.png",t("Obrazy Premium","Premium Paintings"),t("Unikalna sztuka do wnętrz prywatnych i komercyjnych.","Unique art for private and commercial interiors.")],
-      ["wnetrza.html",midnightGarden.image,t("Projektowanie Wnętrz","Interior Design"),t("Artystyczne projektowanie, w którym mural lub obraz jest punktem wyjścia do stworzenia wyjątkowej przestrzeni.","An artistic approach to interior design, with a mural or painting as the starting point for a distinctive space.")]
+      ["wnetrza.html",stillness.image,t("Projektowanie Wnętrz","Interior Design"),t("Artystyczne projektowanie, w którym mural lub obraz jest punktem wyjścia do stworzenia wyjątkowej przestrzeni.","An artistic approach to interior design, with a mural or painting as the starting point for a distinctive space.")]
     ];
     return `<section class="hero-home">${backgroundVideo('0731')}<div class="wrap hero-home-copy"><h1>Art of Meaning</h1><p class="lead">${t('Sztuka przekazu by Magdalena Babicka','Art with meaning by Magdalena Babicka')}</p></div></section>
       <section aria-labelledby="areas-heading"><div class="wrap areas-intro">${eyebrow(t('Obszary twórczości','Creative disciplines'))}<h2 id="areas-heading">${t('Murale. Obrazy. Wnętrza.','Murals. Paintings. Interiors.')}</h2><p class="lead">${t('Sztuka, która tworzy przestrzeń ze znaczeniem.','Art that creates spaces with meaning.')}</p></div><div class="areas-grid">${areas.map(([url,image,title,description]) => `<article><a class="area-image${url==='obrazy-na-zamowienie.html'?' painting-cover':''}" href="${href(url)}">${img(image,title)}</a><div class="area-copy"><h3>${title}</h3><p>${description}</p>${link(url,t('Zobacz więcej','Explore more'))}</div></article>`).join('')}</div></section>
@@ -117,17 +118,25 @@
       <section class="wrap collection" id="kolekcja"><div class="collection-top"><div>${eyebrow(t('Kolekcja','Collection'))}<h2>${t('Wybrane obrazy','Selected paintings')}</h2></div><div class="filters" role="group" aria-label="${t('Filtruj obrazy','Filter paintings')}">${[['all',t('Wszystkie','All')],['available',t('Dostępne','Available')],['archive',t('Archiwum','Archive')]].map(([filter,label]) => `<button type="button" class="filter" data-art-filter="${filter}" aria-pressed="${filter === 'all'}">${label}</button>`).join('')}</div></div><div class="art-grid">${AOM.paintings.map(artCard).join('')}</div><p class="empty" id="art-empty" hidden>${t('W tej kategorii nie ma obecnie obrazów.','There are currently no paintings in this category.')}</p><div class="collection-more"><button type="button" class="outline" id="more-art">${t('Zobacz całą kolekcję','View the full collection')} <span aria-hidden="true">↓</span></button></div></section>
       <section class="light commission" id="zamowienie"><div class="wrap">${eyebrow(t('Na zamówienie','Commissions'))}<div class="commission-grid"><figure class="commission-image has-artwork">${img(AOM.familyPortrait,t('Portret rodzinny trzech osób w ramie na drewnianej sztaludze','A framed family portrait of three people on a wooden easel'),'width="1254" height="1254"')}<figcaption>${t('Portret rodzinny — przykład zamówienia.','Family portrait — a commission example.')}</figcaption></figure><div><h2>${t('Twój pomysł.<br>Autorski obraz.','Your idea.<br>An original painting.')}</h2><p>${t('Portret, osobisty motyw lub obraz dopasowany do wnętrza — projekt powstaje na podstawie uzgodnionego tematu i formatu.','A portrait, a personal motif or a painting for your interior — each work begins with an agreed subject and format.')}</p><div class="commission-prices"><div><span>${t('Format i technika','Format and medium')}</span><span>${t('Ustalane indywidualnie','Agreed individually')}</span></div><div><span>${t('Wycena','Quote')}</span><span>${t('Po ustaleniu zakresu','After agreeing the scope')}</span></div></div>${link('kontakt.html?project=painting',t('Zapytaj o obraz','Enquire about a painting'))}</div></div></div></section>${testimonials()}<section class="wrap painting-contact">${eyebrow(t('Kontakt','Contact'))}<h2>${t('Znajdź obraz dla siebie.','Find your painting.')}</h2><p>${t('Napisz, która praca Cię zainteresowała, lub opowiedz mi o swoim pomyśle.','Let me know which artwork interests you, or describe a commission you have in mind.')}</p>${email()}</section>`;
   }
-  function interiorCard(p) {
-    const projectLink=p.projectPage ? href(p.projectPage) : null;
-    const caption=p.project ? text(p.project.shortStatus) : t('Koncepcja / wizualizacja','Concept / visualisation');
-    const overlay=projectLink
-      ? `<a class="interior-overlay" href="${esc(projectLink)}"><h3>${esc(text(p.title))}</h3><span class="arrow-link">${t('Zobacz projekt','View project')} <span aria-hidden="true">→</span></span></a>`
-      : `<div class="interior-overlay"><h3>${esc(text(p.title))}</h3><button type="button" class="arrow-link interior-open" data-id="${p.id}">${t('Zobacz koncepcję','View concept')} <span aria-hidden="true">→</span></button></div>`;
-    return `<article class="interior-card" data-interior-type="${esc(p.category)}" data-interior-id="${p.id}"><div class="interior-mask">${img(p.image,text(p.title))}${overlay}</div><p>${projectLink?'<a href="'+esc(projectLink)+'">'+esc(text(p.title))+'</a>':esc(text(p.title))}<small>${esc(caption)}</small></p></article>`;
+  const interiorCategories = {
+    residential: ['Wnętrza prywatne','Residential','Interiores residenciales'],
+    hospitality: ['Hospitality','Hospitality','Hospitality'],
+    'art-design': ['Sztuka i design','Art & Design','Arte y diseño']
+  };
+  function interiorCard(p, index) {
+    const isFlagship=p===stillness && index===0;
+    const visual=p===stillness?p.project.hero:p.project.sections?.find(section=>section.id==='realizacja')?.visuals[0];
+    const attributes=visual?`width="${visual.width}" height="${visual.height}"`:'';
+    const title=esc(text(p.title));
+    const summary=p.id==='private-spa-bathroom' ? text([
+      'Kameralna łazienka z zabudową na wymiar i miękkim światłem.',
+      'An intimate bathroom with bespoke joinery and soft lighting.',
+      'Un baño íntimo con mobiliario a medida e iluminación suave.'
+    ]) : '';
+    return `<article class="interior-card" data-interior-type="${esc(p.category)}" data-interior-id="${p.id}"><a class="interior-card-link" href="${esc(href(p.projectPage))}"><div class="interior-mask">${img(p.image,visual?text(visual.alt):text(p.title),attributes+(isFlagship?' fetchpriority="high"':''))}</div><div class="interior-card-copy"><div class="interior-card-meta"><span>${String(p.curatedRank).padStart(2,'0')}</span><span>${esc(text(interiorCategories[p.category]))}</span></div><h3>${title}</h3><p>${esc(text(p.id==='living'?p.project.status:p.project.shortStatus))}</p>${summary?'<p>'+esc(summary)+'</p>':''}<span class="interior-card-arrow" aria-hidden="true">→</span></div></a></article>`;
   }
   function interiorCollection(items) {
-    const ordered=items.map((item,index)=>({item,index})).sort((a,b)=>(a.item.curatedRank??1000)-(b.item.curatedRank??1000)||a.index-b.index).map(({item})=>item);
-    return ordered.map(interiorCard).join('');
+    return items.slice().sort((a,b)=>a.curatedRank-b.curatedRank).map(interiorCard).join('');
   }
   function projectVisual(visual, className = '', priority = false) {
     const action=visual.kind==='drawing'?t('Powiększ rysunek','Enlarge drawing'):visual.kind==='photo'?t('Powiększ zdjęcie','Enlarge photograph'):t('Powiększ wizualizację','Enlarge visualisation');
@@ -142,19 +151,22 @@
       <section class="wrap project-enquiry">${eyebrow(t('Współpraca','Collaboration'))}<h2>${t('Stwórzmy przestrzeń z własną historią.','Create a space with its own story.')}</h2><div class="hero-actions">${link(request,t('Porozmawiajmy o Twoim wnętrzu','Discuss your interior project'),'outline')}${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section>`;
   }
   function privateSpaProject(p) {
-    const project=p.project, story=project.editorial;
-    const originalSection=id=>project.sections.find(section=>section.id===id);
-    const existing=originalSection('stan-istniejacy'), planning=originalSection('planowanie');
-    const detail={...project.hero,caption:story.materiality.caption,alt:story.materiality.caption};
+    const project=p.project;
+    const photos=project.sections.find(section=>section.id==='realizacja').visuals;
+    const planning=project.sections.find(section=>section.id==='planowanie');
     const request='kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title));
-    const sectionTitle=(number,label,heading)=>`<header><p class="spa-section-index">${number} / ${label}</p><h2>${esc(text(heading))}</h2></header>`;
-    return `<article class="spa-project"><section class="spa-hero"><div class="spa-hero-copy"><p class="spa-status">${esc(text(project.status))}</p><h1>${esc(text(p.title))}</h1><p class="spa-signature">${esc(text(project.tagline))}</p><p class="spa-location">${esc(text(project.subtitle))}</p>${link(p.projectPage+'#koncepcja',t('Poznaj projekt','Explore the project'))}</div><button class="spa-hero-image project-image-open" type="button" data-project-image="${esc(project.hero.image)}" aria-label="${esc(t('Powiększ wizualizację','Enlarge visualisation')+': '+text(p.title))}">${img(project.hero.image,text(project.hero.alt),'width="'+project.hero.width+'" height="'+project.hero.height+'" fetchpriority="high"')}</button></section>
-      <section class="wrap spa-section spa-concept" id="koncepcja"><div class="spa-reading">${sectionTitle('01',t('Koncepcja projektu','Project concept'),story.concept.heading)}<div class="spa-prose">${paragraphs(story.concept.body)}</div></div><dl class="spa-facts">${project.facts.map(f=>'<div><dt>'+esc(text(f.label))+'</dt><dd>'+esc(text(f.value))+'</dd></div>').join('')}</dl></section>
-      <section class="light spa-materiality" id="materialy"><div class="wrap spa-section spa-materiality-grid"><div>${sectionTitle('02',t('Materiały i atmosfera','Materiality & atmosphere'),story.materiality.heading)}<div class="spa-prose">${paragraphs(story.materiality.body)}</div></div>${projectVisual(detail,'spa-material-detail')}</div></section>
-      <section class="wrap spa-section spa-transformation" id="stan-istniejacy"><div>${sectionTitle('03',t('Przemiana przestrzeni','The transformation'),story.transformation.heading)}<div class="spa-prose">${paragraphs(story.transformation.body)}</div></div><div class="spa-existing-gallery">${existing.visuals.map(visual=>projectVisual(visual)).join('')}</div></section>
-      <section class="light spa-technical" id="dokumentacja"><div class="wrap spa-section"><details class="spa-technical-details"><summary>${esc(text(story.technical.detailsLabel))}<span aria-hidden="true">＋</span></summary>${projectVisual(planning.visuals[0],'spa-board')}<p class="spa-technical-links"><a class="arrow-link" href="${esc(asset('documents/'+planning.document))}" target="_blank" rel="noopener noreferrer">${esc(text(planning.documentLabel))} <span aria-hidden="true">↗</span></a></p></details></div></section>
-      <section class="wrap spa-section spa-responsibilities" id="zakres-projektu"><div class="spa-reading">${sectionTitle('04',t('Zakres i rola','Scope and role'),story.responsibilities.heading)}<div class="spa-prose">${paragraphs(story.responsibilities.body)}</div></div><ul class="spa-scope">${story.responsibilities.items.map(item=>'<li>'+esc(text(item))+'</li>').join('')}</ul></section>
-      <section class="wrap spa-section spa-closing"><p class="spa-section-index">05 / ${t('Współpraca','Collaboration')}</p><h2>${esc(text(story.closing.heading))}</h2><div class="spa-prose">${paragraphs(story.closing.body)}</div>${link(request,t('Porozmawiajmy o Twoim wnętrzu','Discuss your interior project'),'outline')}<p class="spa-back">${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</p></section></article>`;
+    return `<article class="spa-project"><section class="spa-hero"><div class="spa-hero-copy"><p class="spa-status">${esc(text(project.status))}</p><h1>${esc(text(p.title))}</h1><p class="spa-location">${esc(text(project.subtitle))}</p><p class="spa-role">${esc(text(project.facts[2].value))}</p>${link(p.projectPage+'#realizacja',text(['Zobacz realizację','See the completed project','Ver la obra terminada']))}</div>${projectVisual(photos[0],'spa-realisation-cover',true)}</section>
+      <section class="wrap spa-section" id="realizacja"><h2>${esc(text(['Zdjęcia realizacji','Completed interior','Fotografías de la obra']))}</h2><div class="spa-realisation-gallery">${photos.slice(1).map(visual=>projectVisual(visual)).join('')}</div></section>
+      <section class="light spa-technical" id="dokumentacja"><div class="wrap spa-section"><details class="spa-technical-details"><summary>${esc(text(project.editorial.technical.detailsLabel))}<span aria-hidden="true">＋</span></summary>${projectVisual(planning.visuals[0],'spa-board')}<p class="spa-technical-links"><a class="arrow-link" href="${esc(asset('documents/'+planning.document))}" target="_blank" rel="noopener noreferrer">${esc(text(planning.documentLabel))} <span aria-hidden="true">↗</span></a></p></details></div></section>
+      <section class="wrap project-enquiry"><h2>${esc(text(['Porozmawiajmy o Twoim wnętrzu','Discuss your interior project','Hablemos de tu proyecto de interiorismo']))}</h2><div class="hero-actions">${link(request,t('Napisz wiadomość','Contact me'),'outline')}${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section></article>`;
+  }
+  function stillnessProject(p) {
+    const project=p.project;
+    const request='kontakt.html?project=interior&artwork='+encodeURIComponent(text(p.title));
+    return `<article class="stillness-project"><div class="wrap stillness-hero">${projectVisual(project.hero,'',true)}</div>
+      <section class="wrap stillness-intro"><header>${eyebrow(esc(text(project.status)))}<h1>${esc(text(p.title))}</h1><p class="project-signature">${esc(text(project.subtitle))}</p></header><div class="project-prose">${paragraphs(project.introduction.body)}<p class="project-credit">${esc(text(project.credit))}</p></div></section>
+      <div class="wrap stillness-gallery">${project.sections[0].visuals.map(visual=>projectVisual(visual)).join('')}</div>
+      <section class="wrap project-enquiry"><h2>${esc(text(['Porozmawiajmy o Twoim wnętrzu','Discuss your interior project','Hablemos de tu proyecto de interiorismo']))}</h2><div class="hero-actions">${link(request,t('Napisz wiadomość','Contact me'),'outline')}${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</div></section></article>`;
   }
   function apartmentProject(p) {
     const project=p.project;
@@ -227,6 +239,7 @@
   }
   function interiorProject(p) {
     if(!p)return `<section class="wrap section"><h1>${t('Nie znaleziono pracy','Artwork not found')}</h1>${link('wnetrza.html',t('Wróć do wnętrz','Back to interiors'))}</section>`;
+    if(p===stillness)return stillnessProject(p);
     if(p.id==='private-spa-bathroom')return privateSpaProject(p);
     if(p.project.kind==='apartment-editorial')return apartmentProject(p);
     if(p.project.kind==='studio-editorial')return spisakStudio(p);
@@ -247,16 +260,10 @@
       <section class="wrap project-enquiry">${eyebrow(t('Współpraca','Collaboration'))}<h2>${t('Stwórzmy przestrzeń z własną historią.','Create a space with its own story.')}</h2><p>${t('Projekt wnętrza lub autorskie malowidło — porozmawiajmy o kierunku Twojego projektu.','An interior concept or bespoke artwork — discuss the direction of your project.')}</p><div class="hero-actions">${link(request,t('Porozmawiajmy o Twoim wnętrzu','Discuss your interior project'),'outline')}${link('kontakt.html?project=mural&artwork='+encodeURIComponent(text(p.title)),t('Zapytaj o malowidło','Enquire about bespoke ceiling art'))}</div><p>${link('wnetrza.html#portfolio',t('Wróć do wnętrz','Back to interiors'))}</p></section>`;
   }
   function interiors() {
-    const services = [
-      [t('Konsultacje','Consultations'),t('Konkretne wskazówki dotyczące układu, materiałów, kolorów i oświetlenia.','Focused guidance on layout, materials, colours and lighting.'),t('Kierunek zmian i zalecenia.','A direction for change and recommendations.')],
-      [t('Koncepcje wnętrz','Interior concepts'),t('Układ funkcjonalny i kierunek estetyczny tworzące spójną wizję wnętrza.','A functional layout and aesthetic direction that form a coherent vision.'),t('Rozwiązania dopasowane do potrzeb.','Solutions tailored to your needs.')],
-      [t('Wizualizacje','Visualisations'),t('Przestrzeń w realistycznej odsłonie — z wybranymi materiałami, kolorem i światłem.','A realistic view of the space, with selected materials, colour and light.'),t('Zobacz przestrzeń przed realizacją.','See your space before implementation.')],
-      [t('Koordynacja projektu','Project coordination'),t('Uzgodnienia z wykonawcami i wsparcie na kolejnych etapach realizacji.','Coordination with contractors and support throughout implementation.'),t('Zakres ustalamy indywidualnie.','The scope is agreed individually.')]
-    ];
-    return `<section class="interior-hero"><div class="interior-hero-copy">${eyebrow(t('Art of Meaning / Wnętrza','Art of Meaning / Interiors'))}<h1>${t('Wnętrza,<br>które<br>opowiadają<br>historie.','Interiors<br>that<br>tell<br>stories.')}</h1><p>${t('Sztuka, materiały i światło w równowadze. Projektowanie wnętrz prywatnych i przestrzeni hospitality.','Art, materials and light in balance. Interior design for private spaces and hospitality.')}</p><div class="hero-actions">${link('kontakt.html?project=interior',t('Poznajmy się','Arrange a consultation'))}${link('wnetrza.html#portfolio',t('Zobacz portfolio','View portfolio'))}</div></div><figure class="interior-hero-figure"><a class="media featured-project-link" href="${href(midnightGarden.projectPage)}">${img(midnightGarden.image,text(midnightGarden.project.hero.alt),'fetchpriority="high"')}</a><figcaption class="media-meta"><a href="${href(midnightGarden.projectPage)}">${esc(text(midnightGarden.title))}</a><span>${esc(text(midnightGarden.project.shortStatus))}</span></figcaption></figure></section>
-      <section class="wrap services">${eyebrow(t('Koncepcja / przestrzeń / współpraca','Concept / space / collaboration'))}<h2>${t('Zakres współpracy','How we can work together')}</h2><p>${t('Możesz zacząć od wybranego etapu lub pełnego projektu wnętrza. Wspólnie ustalimy zakres najlepiej dopasowany do Twojej przestrzeni.','Start with one stage or a complete interior project. Together we will agree on the scope that best suits your space.')}</p><div class="services-grid">${services.map(([title,description,note]) => `<article class="service"><h3>${title}</h3><p>${description}</p><small>${note}</small></article>`).join('')}</div><div class="download-row"><div><h3>${t('Potrzebujesz więcej szczegółów?','Would you like more details?')}</h3><p>${t('Porozmawiajmy o Twojej przestrzeni.','Discuss your space and its possibilities.')}</p></div><div class="download-missing"><span>${t('Zakres współpracy','Scope of services')}<small>${t('Dokument PDF w przygotowaniu','PDF document forthcoming')}</small></span></div><div class="download-missing"><span>${t('Kwestionariusz projektowy','Project questionnaire')}<small>${t('Dokument PDF w przygotowaniu','PDF document forthcoming')}</small></span></div></div></section>
-      <section class="wrap interior-portfolio" id="portfolio"><div class="collection-top"><div>${eyebrow(t('Wybrane przestrzenie','Selected spaces'))}<h2>Portfolio</h2></div><div class="filters" role="group" aria-label="${t('Filtruj wnętrza','Filter interiors')}">${[['selected',t('Wybrane','Selected')],['all',t('Wszystkie','All')],['residential',t('Wnętrza prywatne','Residential')],['hospitality','Hospitality'],['art-design',t('Sztuka i design','Art & Design')]].map(([filter,label]) => `<button type="button" class="filter" data-interior-filter="${filter}" aria-pressed="${filter === initialInteriorFilter}">${label}</button>`).join('')}</div></div><div class="interior-grid" data-filter="${initialInteriorFilter}">${interiorCollection(filteredInteriors(initialInteriorFilter))}</div></section>
-      ${designComparison()}<section class="wrap interior-cta"><div>${eyebrow(t('Współpraca','Collaboration'))}<h2>${t('Od konsultacji po pełny projekt wnętrza.','From consultation to a complete interior.')}</h2><p>${t('Porozmawiajmy o Twoim miejscu i zakresie współpracy.','Discuss your space and the scope of your project.')}</p></div>${link('kontakt.html?project=interior',t('Napisz wiadomość','Contact me'),'outline')}</section>`;
+    const filters=[['selected',t('Wybrane','Selected')],['all',t('Wszystkie','All')],...Object.entries(interiorCategories).map(([key,label])=>[key,text(label)])];
+    return `<section class="wrap interiors-opening"><h1>${esc(text(['Wnętrza, którym sztuka nadaje znaczenie.','Interiors shaped by art.','Interiores que cobran sentido a través del arte.']))}</h1><p>${esc(text(['Projektuję wnętrza prywatne i przestrzenie hospitality, łącząc architekturę wnętrz z autorskim kierunkiem artystycznym.','I design private interiors and hospitality spaces, combining interior architecture with original art direction.','Diseño viviendas y espacios de hostelería que combinan la arquitectura de interiores con una dirección artística de autor.']))}</p></section>
+      <section class="wrap interior-portfolio" id="portfolio" aria-label="Portfolio"><div class="filters editorial-filters" role="group" aria-label="${t('Filtruj wnętrza','Filter interiors')}">${filters.map(([filter,label]) => `<button type="button" class="filter" data-interior-filter="${filter}" aria-pressed="${filter === initialInteriorFilter}" aria-controls="interior-projects">${esc(label)}</button>`).join('')}</div><div class="interior-grid" id="interior-projects" data-filter="${initialInteriorFilter}">${interiorCollection(filteredInteriors(initialInteriorFilter))}</div><div class="portfolio-more"><button type="button" class="arrow-link" id="interior-all" ${initialInteriorFilter==='selected'?'':'hidden'}>${esc(text(['Zobacz wszystkie projekty','View all projects','Ver todos los proyectos']))} <span aria-hidden="true">→</span></button></div></section>
+      <section class="light"><div class="wrap interior-cta"><div><h2>${esc(text(['Stwórzmy przestrzeń, która ma znaczenie.','Let’s create a space with meaning.','Creemos un espacio con significado.']))}</h2><p>${esc(text(['Wnętrza prywatne, hospitality i autorski kierunek artystyczny dopasowany do charakteru miejsca.','Private interiors, hospitality and original art direction tailored to the character of each place.','Viviendas, hostelería y dirección artística de autor adaptada al carácter de cada lugar.']))}</p></div>${link('kontakt.html?project=interior',esc(text(['Porozmawiajmy o projekcie','Let’s discuss your project','Hablemos de tu proyecto'])),'outline')}</div></section>`;
   }
   function field(name,label,type='text',required=false,full=false) {
     return `<label class="field ${full?'full':''}" for="${name}"><span>${label}${required?' *':''}</span><input id="${name}" name="${name}" type="${type}" ${required?'required':''} maxlength="${name==='email'?'254':'180'}" autocomplete="${({firstName:'given-name',lastName:'family-name',email:'email',company:'organization'})[name]||'off'}"></label>`;
@@ -288,8 +295,15 @@
   document.documentElement.lang = lang;
   document.title = (activeProject ? text(activeProject.project.seoTitle) : page.startsWith('detail:') ? text([...AOM.murals,...AOM.paintings].find(x=>x.id===page.slice(7))?.title)||'Art of Meaning' : titles[page]) + ' — Art of Meaning';
   const description = t('Art of Meaning by Magdalena Babicka — autorskie murale, obrazy i projektowanie wnętrz.','Art of Meaning by Magdalena Babicka — original murals, paintings and interior design.');
-  document.querySelector('meta[name="description"]').content = activeProject ? text(activeProject.project.seoDescription) : description;
-  if(activeProject?.project.kind==='fresco-editorial'){
+  const interiorDescription = [
+    'Portfolio wnętrz Magdaleny Babickiej. Wnętrza prywatne, hospitality i autorski kierunek artystyczny Art of Meaning.',
+    'Magdalena Babicka’s interior design portfolio. Private interiors, hospitality and original art direction by Art of Meaning.',
+    'Portfolio de interiorismo de Magdalena Babicka. Viviendas, hostelería y dirección artística de Art of Meaning.'
+  ];
+  document.querySelector('meta[name="description"]').content = activeProject
+    ? text(activeProject.project.seoDescription)
+    : page==='interiors' ? text(interiorDescription) : description;
+  if(['fresco-editorial','stillness-editorial'].includes(activeProject?.project.kind)){
     const socialMetadata={'og:title':document.title,'og:description':text(activeProject.project.seoDescription),'og:image':asset('images/'+activeProject.image),'og:image:alt':text(activeProject.project.hero.alt),'og:locale':({pl:'pl_PL',en:'en_GB',es:'es_ES'})[lang]};
     for(const [property,content] of Object.entries(socialMetadata))document.querySelector('meta[property="'+property+'"]').content=content;
   }
@@ -317,13 +331,22 @@
   document.getElementById('more-art')?.addEventListener('click',()=>{allArt=true;filterArt();});filterArt();
   let interiorFilter=initialInteriorFilter;
   function renderInteriors(){const grid=document.querySelector('.interior-grid');if(!grid)return;grid.dataset.filter=interiorFilter;grid.innerHTML=interiorCollection(filteredInteriors(interiorFilter));}
-  document.querySelectorAll('[data-interior-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const allProjects=document.getElementById('interior-all');
+  const interiorFilterButtons=[...document.querySelectorAll('[data-interior-filter]')];
+  function selectInteriorFilter(button) {
     interiorFilter=button.dataset.interiorFilter;
-    document.querySelectorAll('[data-interior-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    interiorFilterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    allProjects.hidden=interiorFilter!=='selected';
     const url=new URL(location.href);url.searchParams.set('filter',interiorFilter);history.replaceState(null,'',url);
     document.querySelectorAll('.languages a[lang]').forEach(anchor=>{const languageURL=new URL(url);languageURL.searchParams.set('lang',anchor.lang);anchor.href=languageURL.href;});
     renderInteriors();
-  }));
+  }
+  interiorFilterButtons.forEach(button=>button.addEventListener('click',()=>selectInteriorFilter(button)));
+  allProjects?.addEventListener('click',()=>{
+    const allFilter=interiorFilterButtons.find(button=>button.dataset.interiorFilter==='all');
+    selectInteriorFilter(allFilter);
+    allFilter.focus();
+  });
   const comparison=document.getElementById('comparison-range');comparison?.addEventListener('input',()=>{comparison.closest('.comparison').style.setProperty('--position',comparison.value+'%');comparison.setAttribute('aria-valuetext',comparison.value+'%');});
   const dialog=document.getElementById('media-dialog');let opener=null;
   let resumeVideos=[];
@@ -352,7 +375,7 @@
       const visual=[project.hero,project.arrival,project.materialVisual,project.landscapeVisual,...(project.sections||[]).flatMap(s=>[...s.visuals,s.supplement])].filter(Boolean).find(v=>v.image===projectButton.dataset.projectImage);
       if(!visual)return;
       const fullSize=visual.kind==='drawing'?t('Otwórz rysunek w pełnym rozmiarze','Open the full-size drawing'):visual.kind==='photo'?t('Otwórz zdjęcie w pełnym rozmiarze','Open the full-size photograph'):t('Otwórz wizualizację w pełnym rozmiarze','Open the full-size visualisation');
-      openDialog(`<div class="project-viewer${project.kind==='studio-editorial'?' studio-viewer':['arrival-study','fresco-editorial','light-matter','artisheat','nature-relief'].includes(project.kind)?' native-viewer':''}"><h2 id="dialog-title">${esc(text(visual.caption))}</h2><img src="${asset('images/'+visual.image)}" alt="${esc(text(visual.alt))}" width="${visual.width}" height="${visual.height}"><a class="arrow-link" href="${asset('images/'+visual.image)}" target="_blank" rel="noopener noreferrer">${fullSize} <span aria-hidden="true">→</span></a></div>`,projectButton);return;
+      openDialog(`<div class="project-viewer${project.kind==='studio-editorial'?' studio-viewer':['arrival-study','fresco-editorial','stillness-editorial','light-matter','artisheat','nature-relief'].includes(project.kind)?' native-viewer':''}"><h2 id="dialog-title">${esc(text(visual.caption))}</h2><img src="${asset('images/'+visual.image)}" alt="${esc(text(visual.alt))}" width="${visual.width}" height="${visual.height}"><a class="arrow-link" href="${asset('images/'+visual.image)}" target="_blank" rel="noopener noreferrer">${fullSize} <span aria-hidden="true">→</span></a></div>`,projectButton);return;
     }
     const interiorButton=event.target.closest('.interior-open');if(interiorButton){const p=AOM.interiors.find(x=>x.id===interiorButton.dataset.id);openDialog(`<div class="dialog-grid">${img(p.image,text(p.title))}<div>${eyebrow(t('Koncepcja / wizualizacja','Concept / visualisation'))}<h2 id="dialog-title">${esc(text(p.title))}</h2><p>${t('Autorska koncepcja wnętrza z przekazanych materiałów Art of Meaning.','An original interior concept by Art of Meaning.')}</p>${link('kontakt.html?project=interior',t('Porozmawiajmy o Twoim wnętrzu','Discuss your interior project'))}</div></div>`,interiorButton);}
   });

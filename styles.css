@@ -41,7 +41,6 @@
 .interior-card[data-interior-id="spisak-studio"]{max-width:600px}
 .interior-portfolio .filters{flex-wrap:wrap;gap:8px 23px}
 .interior-portfolio .filter{min-height:44px}
-.interior-grid[data-filter="selected"] .interior-card:last-child:nth-child(even){grid-column:1/-1}
 .interior-card[data-interior-id="art-of-meaning-artisheat"] .interior-mask>img{object-fit:contain;background:var(--cream)}
 .interior-card[data-interior-id="natura-w-reliefie"] .interior-mask>img{object-fit:contain;background:var(--navy-deep)}
 .nature-project .nature-index{font-size:9px;line-height:1.8;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
@@ -237,9 +236,6 @@
 .apartment-project .apartment-development .apartment-section{padding-block:0 35px}
 .apartment-project .apartment-development .apartment-technical-details{margin:0;border-color:var(--line)}
 .spa-project .spa-technical .spa-section{padding-block:30px}
-.interior-card[data-interior-id="the-space-between"]{grid-column:1/-1}
-.interior-card[data-interior-id="the-space-between"] .interior-mask{aspect-ratio:2048/1143}
-.interior-card[data-interior-id="the-space-between"] .interior-mask img{object-fit:contain}
 @media(max-width:1000px){
  .space-project .space-manifesto{gap:5vw;padding-block:65px 80px}
  .space-project h1{font-size:clamp(40px,6vw,65px)}
@@ -545,3 +541,53 @@
 @media(max-width:650px){.mural-detail-hero{min-height:510px}.mural-detail-hero-copy{padding-block:65px 85px}.mural-detail-hero h1{font-size:38px}.mural-detail-hero .outline{font-size:11px;max-width:100%;white-space:normal;text-align:left}.film-dialog{padding:10px 16px 25px}.film-dialog h2{font-size:23px}.film-options{gap:22px}.film-options .arrow-link{font-size:11px}}
 @media(max-width:900px){.reviews-grid{grid-template-columns:1fr;gap:25px}.client-review blockquote{font-size:13px}}
 @media(max-width:650px){.detail-image{position:static}.detail-copy p{font-size:13px}.sold-tag{top:10px;left:10px;font-size:9px;padding:4px 9px}.reviews-section{padding-block:45px 55px}}
+
+/* Interior portfolio and project photographs */
+.interiors-opening{padding-block:clamp(48px,7vw,105px) clamp(30px,4vw,58px)}
+.interiors-opening h1{max-width:970px;font-size:clamp(34px,5.1vw,76px);line-height:1.12;text-wrap:balance}
+.interiors-opening p{max-width:590px;margin-top:22px;color:var(--muted)}
+.interior-portfolio{padding-block:0 clamp(56px,8vw,110px)}
+.editorial-filters{display:flex;flex-wrap:wrap;gap:8px clamp(15px,3vw,42px);margin-bottom:clamp(28px,4vw,58px);border-bottom:1px solid var(--line)}
+.editorial-filters .filter{padding:10px 0;min-height:44px;font-size:12px}
+.editorial-filters .filter[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+.interior-portfolio .interior-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,5vw,74px) clamp(20px,3vw,46px)}
+.interior-portfolio .interior-card{grid-column:auto;max-width:none}
+.interior-portfolio .interior-card-link{display:block;color:inherit;text-decoration:none}
+.interior-portfolio .interior-mask{aspect-ratio:1.65}
+.interior-portfolio .interior-mask img{display:block;width:100%;height:100%;object-fit:cover}
+.interior-portfolio .interior-card:hover .interior-mask>img{filter:brightness(.94)}
+.interior-portfolio .interior-card-copy{position:relative;padding:19px 36px 0 0}
+.interior-card-meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+.interior-card-meta span:first-child,.interior-card-arrow{color:var(--gold)}
+.interior-card-copy h3{margin-top:8px;font-size:clamp(22px,3vw,43px);line-height:1.16;overflow-wrap:anywhere}
+.interior-portfolio .interior-card-copy p{padding:0;margin-top:8px;font-size:12px;color:var(--muted)}
+.interior-card-arrow{position:absolute;right:4px;top:50%;font-size:21px;transition:transform .2s}
+.interior-card-link:hover .interior-card-arrow,.interior-card-link:focus-visible .interior-card-arrow{transform:translateX(4px)}
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"],
+.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"]{grid-column:1/-1}
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] .interior-mask{aspect-ratio:auto}
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] .interior-mask img{height:auto}
+.interior-grid[data-filter="selected"] [data-interior-id="the-art-of-stillness"] h3{font-size:clamp(28px,4vw,59px)}
+.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,85px)}
+.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-mask img{object-position:center 55%}
+.portfolio-more{text-align:center}
+.portfolio-more button:not([hidden]){margin-top:clamp(34px,5vw,64px)}
+.light .interior-cta .outline{flex-shrink:0;border-color:var(--navy);color:var(--navy);white-space:normal}
+.light .interior-cta .outline:hover,.light .interior-cta .outline:focus-visible{background:var(--navy);color:var(--cream)}
+.stillness-hero{padding-top:clamp(16px,3vw,40px)}
+.stillness-intro{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(25px,6vw,86px);padding-block:clamp(44px,7vw,100px)}
+.stillness-intro h1{font-size:clamp(36px,5.4vw,80px);line-height:1.1}
+.stillness-intro .project-signature{margin-top:16px}
+.stillness-intro .project-credit{margin-top:22px}
+.stillness-gallery,.spa-realisation-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(16px,2.4vw,34px)}
+.spa-realisation-gallery{margin-top:30px}
+.spa-role{margin-top:8px;color:var(--muted);font-size:12px}
+.spa-project .spa-realisation-cover{max-width:520px;width:100%;margin-inline:auto}
+.spa-project .spa-realisation-cover figcaption{padding-inline:var(--gutter)}
+@media(max-width:650px){
+  .interior-portfolio .interior-grid,.interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link,.stillness-intro,.stillness-gallery,.spa-realisation-gallery{grid-template-columns:1fr}
+  .interior-grid[data-filter="selected"] [data-interior-id="private-spa-bathroom"] .interior-card-link{gap:0}
+  .interior-portfolio .interior-mask{aspect-ratio:auto}
+  .interior-portfolio .interior-mask img{height:auto}
+}
+@media(prefers-reduced-motion:reduce){.interior-card-arrow,.interior-portfolio .interior-mask>img{transition:none}}

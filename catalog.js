@@ -415,6 +415,131 @@ window.AOM = {
   ],
   "interiors": [
     {
+      "id": "the-art-of-stillness",
+      "title": [
+        "The Art of Stillness",
+        "The Art of Stillness",
+        "The Art of Stillness"
+      ],
+      "image": "the-art-of-stillness/living-room.webp",
+      "type": "residential",
+      "category": "residential",
+      "featured": true,
+      "curatedRank": 1,
+      "projectPage": "the-art-of-stillness.html",
+      "project": {
+        "slug": "the-art-of-stillness",
+        "kind": "stillness-editorial",
+        "status": [
+          "Autorska koncepcja wnętrza mieszkalnego",
+          "Original residential interior concept",
+          "Concepto de autor para una vivienda"
+        ],
+        "shortStatus": [
+          "Autorska koncepcja · Artistic Quiet Luxury",
+          "Original concept · Artistic Quiet Luxury",
+          "Concepto de autor · Artistic Quiet Luxury"
+        ],
+        "subtitle": [
+          "Koncepcja wnętrza mieszkalnego — Artistic Quiet Luxury",
+          "Residential Interior Concept — Artistic Quiet Luxury",
+          "Concepto de interior residencial — Artistic Quiet Luxury"
+        ],
+        "seoTitle": [
+          "The Art of Stillness | Koncepcja wnętrza",
+          "The Art of Stillness | Residential Interior Concept",
+          "The Art of Stillness | Concepto de interior residencial"
+        ],
+        "seoDescription": [
+          "Projekt stanowi eksplorację relacji pomiędzy sztuką, architekturą i emocjonalnym doświadczeniem przestrzeni.",
+          "An exploration of the relationship between art, architecture and the emotional experience of space.",
+          "Una exploración de la relación entre el arte, la arquitectura y la experiencia emocional del espacio."
+        ],
+        "hero": {
+          "image": "the-art-of-stillness/living-room.webp",
+          "width": 2048,
+          "height": 1143,
+          "kind": "visualisation",
+          "caption": [
+            "Salon z rzeźbiarskimi formami i nastrojowym malowidłem",
+            "Living room with sculptural forms and an atmospheric mural",
+            "Salón con formas escultóricas y un mural evocador"
+          ],
+          "alt": [
+            "Salon z rzeźbiarskimi formami i nastrojowym malowidłem",
+            "Living room with sculptural forms and an atmospheric mural",
+            "Salón con formas escultóricas y un mural evocador"
+          ]
+        },
+        "introduction": {
+          "body": [
+            "Projekt stanowi eksplorację relacji pomiędzy sztuką, architekturą i emocjonalnym doświadczeniem przestrzeni.\n\nNaturalny kamień, szlachetne drewno orzechowe, ciemny marmur oraz subtelne akcenty brązu tworzą kompozycję, w której rzeźbiarskie formy spotykają się z powściągliwą elegancją. Miękkie tekstury i starannie zaprojektowane oświetlenie budują atmosferę intymności, głębi i ponadczasowego wyrafinowania.\n\nSztuka staje się integralną częścią architektonicznej narracji, a nie jedynie elementem dekoracyjnym. Ekspresyjne malarstwo i nastrojowe murale nadają wnętrzom indywidualności, emocjonalności i subtelnej tajemniczości.\n\nKażde pomieszczenie stanowi odrębne doświadczenie, połączone spójnym językiem materiałowym i wspólną filozofią życia.\n\nPrzestrzeń, w której luksus wyraża się nie poprzez nadmiar, lecz poprzez atmosferę, kunszt wykonania i cichą obecność piękna.",
+            "An exploration of the relationship between art, architecture and the emotional experience of space.\n\nDefined by warm natural stone, rich walnut, dark marble and refined bronze accents, the residence balances sculptural forms with understated elegance. Soft textures and carefully orchestrated lighting create a sense of intimacy, depth and timeless sophistication.\n\nArt becomes an integral part of the architectural narrative rather than a decorative addition. Expressive paintings and atmospheric murals introduce individuality, emotion and a subtle sense of mystery.\n\nEach space unfolds as a distinct experience, connected through a consistent material language and a shared philosophy of living.\n\nA residence where luxury is expressed not through excess, but through atmosphere, craftsmanship and the quiet presence of beauty.",
+            "Una exploración de la relación entre el arte, la arquitectura y la experiencia emocional del espacio.\n\nLa piedra natural de tonos cálidos, la madera de nogal, el mármol oscuro y los sutiles acentos de bronce definen una vivienda en la que las formas escultóricas se equilibran con una elegancia contenida. Las texturas suaves y la iluminación cuidadosamente diseñada aportan intimidad, profundidad y una sofisticación atemporal.\n\nEl arte forma parte del relato arquitectónico. La pintura expresiva y los murales evocadores aportan personalidad, emoción y un sutil aire de misterio.\n\nCada estancia ofrece una experiencia propia, unida a las demás por un lenguaje material coherente y una filosofía común de habitar.\n\nUna vivienda donde el lujo se expresa a través de la atmósfera, el cuidado artesanal y la presencia serena de la belleza."
+          ]
+        },
+        "sections": [
+          {
+            "visuals": [
+              {
+                "image": "the-art-of-stillness/walk-in-closet.webp",
+                "width": 1529,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Garderoba z ciemnym drewnem i miękkim światłem",
+                  "Walk-in wardrobe with dark wood and soft lighting",
+                  "Vestidor con madera oscura e iluminación suave"
+                ],
+                "alt": [
+                  "Garderoba z ciemnym drewnem i miękkim światłem",
+                  "Walk-in wardrobe with dark wood and soft lighting",
+                  "Vestidor con madera oscura e iluminación suave"
+                ]
+              },
+              {
+                "image": "the-art-of-stillness/kitchen-dining.webp",
+                "width": 1529,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Kuchnia z jadalnią, naturalnym kamieniem i drewnem",
+                  "Kitchen and dining room with natural stone and wood",
+                  "Cocina y comedor con piedra natural y madera"
+                ],
+                "alt": [
+                  "Kuchnia z jadalnią, naturalnym kamieniem i drewnem",
+                  "Kitchen and dining room with natural stone and wood",
+                  "Cocina y comedor con piedra natural y madera"
+                ]
+              },
+              {
+                "image": "the-art-of-stillness/bathroom.webp",
+                "width": 1536,
+                "height": 2048,
+                "kind": "visualisation",
+                "caption": [
+                  "Łazienka z ciemnym kamieniem i nastrojowym oświetleniem",
+                  "Bathroom with dark stone and atmospheric lighting",
+                  "Baño con piedra oscura e iluminación ambiental"
+                ],
+                "alt": [
+                  "Łazienka z ciemnym kamieniem i nastrojowym oświetleniem",
+                  "Bathroom with dark stone and atmospheric lighting",
+                  "Baño con piedra oscura e iluminación ambiental"
+                ]
+              }
+            ]
+          }
+        ],
+        "credit": [
+          "Magdalena Babicka · autorska koncepcja wnętrza i kierunek artystyczny",
+          "Magdalena Babicka · original interior concept and art direction",
+          "Magdalena Babicka · concepto de interior y dirección artística"
+        ]
+      }
+    },
+    {
       "id": "nocturne",
       "image": "midnight-garden/view-1.webp",
       "title": [
@@ -1021,13 +1146,13 @@ window.AOM = {
           }
         ]
       },
-      "curatedRank": 6,
+      "curatedRank": 3,
       "category": "residential",
-      "featured": false
+      "featured": true
     },
     {
       "id": "private-spa-bathroom",
-      "image": "private-spa-bathroom/design-visualisation.png",
+      "image": "private-spa-bathroom/realisation-01.webp",
       "title": [
         "Private Spa Bathroom",
         "Private Spa Bathroom",
@@ -1049,14 +1174,14 @@ window.AOM = {
           "Un estudio de transformación espacial."
         ],
         "status": [
-          "Realizacja w toku",
-          "Implementation in progress",
-          "Obra en curso"
+          "Zrealizowany projekt klienta",
+          "Completed client project",
+          "Proyecto realizado para un cliente"
         ],
         "shortStatus": [
-          "Realizacja w toku / projekt wnętrza",
-          "Implementation in progress / interior design",
-          "Obra en curso / diseño de interiores"
+          "Projekt klienta · realizacja w Gliwicach",
+          "Client project · completed in Gliwice",
+          "Proyecto de cliente · realizado en Gliwice"
         ],
         "seoTitle": [
           "Private Spa Bathroom, Gliwice | Projekt wnętrza",
@@ -1064,9 +1189,9 @@ window.AOM = {
           "Private Spa Bathroom, Gliwice | Diseño de interiores"
         ],
         "seoDescription": [
-          "Koncepcja prywatnej łazienki w Gliwicach: planowanie funkcjonalne, zabudowa na wymiar, oświetlenie i dokumentacja techniczna. Projekt Magdaleny Babickiej, realizacja w toku.",
-          "A private bathroom in Gliwice: spatial planning, bespoke joinery, lighting and technical documentation by Magdalena Babicka. Implementation in progress.",
-          "Un baño privado en Gliwice: distribución, mobiliario a medida, iluminación y documentación técnica de Magdalena Babicka. Obra en curso."
+          "Zrealizowana prywatna łazienka w Gliwicach. Projekt Magdaleny Babickiej, zabudowa na wymiar i zdjęcia gotowego wnętrza.",
+          "A completed private bathroom in Gliwice by Magdalena Babicka, with bespoke joinery and photographs of the finished interior.",
+          "Baño privado realizado en Gliwice por Magdalena Babicka, con mobiliario a medida y fotografías de la obra terminada."
         ],
         "hero": {
           "image": "private-spa-bathroom/design-visualisation.png",
@@ -1425,6 +1550,75 @@ window.AOM = {
                 "Colaboración con contratistas"
               ]
             ]
+          },
+          {
+            "id": "realizacja",
+            "visuals": [
+              {
+                "image": "private-spa-bathroom/realisation-01.webp",
+                "width": 941,
+                "height": 1672,
+                "kind": "photo",
+                "caption": [
+                  "Umywalka na drewnianej szafce i podświetlane lustro",
+                  "Basin on a timber vanity with a backlit mirror",
+                  "Lavabo sobre un mueble de madera y espejo retroiluminado"
+                ],
+                "alt": [
+                  "Umywalka na drewnianej szafce i podświetlane lustro",
+                  "Basin on a timber vanity with a backlit mirror",
+                  "Lavabo sobre un mueble de madera y espejo retroiluminado"
+                ]
+              },
+              {
+                "image": "private-spa-bathroom/realisation-02.webp",
+                "width": 1066,
+                "height": 1475,
+                "kind": "photo",
+                "caption": [
+                  "Strefa kąpielowa z oświetleniem pośrednim",
+                  "Bath area with indirect lighting",
+                  "Zona de baño con iluminación indirecta"
+                ],
+                "alt": [
+                  "Strefa kąpielowa z oświetleniem pośrednim",
+                  "Bath area with indirect lighting",
+                  "Zona de baño con iluminación indirecta"
+                ]
+              },
+              {
+                "image": "private-spa-bathroom/realisation-03.webp",
+                "width": 941,
+                "height": 1672,
+                "kind": "photo",
+                "caption": [
+                  "Zamknięta zabudowa na wymiar z miejscem na pralkę",
+                  "Closed bespoke cabinetry with a recess for the washing machine",
+                  "Mobiliario cerrado a medida con un hueco para la lavadora"
+                ],
+                "alt": [
+                  "Zamknięta zabudowa na wymiar z miejscem na pralkę",
+                  "Closed bespoke cabinetry with a recess for the washing machine",
+                  "Mobiliario cerrado a medida con un hueco para la lavadora"
+                ]
+              },
+              {
+                "image": "private-spa-bathroom/realisation-04.webp",
+                "width": 941,
+                "height": 1672,
+                "kind": "photo",
+                "caption": [
+                  "Otwarta zabudowa pokazująca wewnętrzne półki",
+                  "Open bespoke cabinetry revealing storage shelves",
+                  "Mobiliario a medida abierto que muestra los estantes interiores"
+                ],
+                "alt": [
+                  "Otwarta zabudowa pokazująca wewnętrzne półki",
+                  "Open bespoke cabinetry revealing storage shelves",
+                  "Mobiliario a medida abierto que muestra los estantes interiores"
+                ]
+              }
+            ]
           }
         ],
         "editorial": {
@@ -1535,9 +1729,9 @@ window.AOM = {
         },
         "completedPhotography": []
       },
-      "curatedRank": 7,
+      "curatedRank": 6,
       "category": "residential",
-      "featured": false
+      "featured": true
     },
     {
       "id": "atmosphere-driven-apartment",
@@ -1946,9 +2140,9 @@ window.AOM = {
           "Distribución del espacio"
         ]
       },
-      "curatedRank": 8,
+      "curatedRank": 4,
       "category": "residential",
-      "featured": false
+      "featured": true
     },
     {
       "id": "spisak-studio",
@@ -2285,7 +2479,7 @@ window.AOM = {
         "Ceremonial Arrival"
       ],
       "type": "residential",
-      "curatedRank": 10,
+      "curatedRank": 8,
       "isStudy": true,
       "projectPage": "ceremonial-arrival.html",
       "project": {
@@ -2621,7 +2815,8 @@ window.AOM = {
       "type": "hospitality",
       "category": "hospitality",
       "featured": false,
-      "curatedRank": 11
+      "curatedRank": 12,
+      "published": false
     },
     {
       "id": "living",
@@ -2633,8 +2828,8 @@ window.AOM = {
       ],
       "type": "residential",
       "category": "residential",
-      "featured": true,
-      "curatedRank": 3,
+      "featured": false,
+      "curatedRank": 7,
       "projectPage": "light-and-matter.html",
       "project": {
         "slug": "light-and-matter",
@@ -2732,7 +2927,8 @@ window.AOM = {
       "type": "residential",
       "category": "residential",
       "featured": false,
-      "curatedRank": 12
+      "curatedRank": 13,
+      "published": false
     },
     {
       "id": "the-space-between",
@@ -2744,7 +2940,7 @@ window.AOM = {
       ],
       "type": "residential",
       "isStudy": true,
-      "curatedRank": 1,
+      "curatedRank": 5,
       "projectPage": "the-space-between.html",
       "project": {
         "slug": "the-space-between",
@@ -3078,8 +3274,8 @@ window.AOM = {
       "image": "artisheat/04-portret-organiczny.jpg",
       "type": "art-design",
       "category": "art-design",
-      "featured": true,
-      "curatedRank": 4,
+      "featured": false,
+      "curatedRank": 10,
       "projectPage": "murale-3d-z-funkcja-ogrzewania.html",
       "project": {
         "slug": "murale-3d-z-funkcja-ogrzewania",
@@ -3399,8 +3595,8 @@ window.AOM = {
       "image": "nature-relief/01-lobby-portal.jpg",
       "category": "art-design",
       "type": "art-design",
-      "featured": true,
-      "curatedRank": 5,
+      "featured": false,
+      "curatedRank": 11,
       "projectPage": "natura-w-reliefie.html",
       "project": {
         "slug": "natura-w-reliefie",
